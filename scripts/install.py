@@ -2,6 +2,7 @@
 """Install, update or remove the telegram-bot-ui skill for one or more agent hosts.
 
   python scripts/install.py --host claude --scope user
+  python scripts/install.py --host claude --host codex --scope user --link   (or --host claude,codex)
   python scripts/install.py --host all --scope project --project ../my-bot --with-instructions
   python scripts/install.py --host codex --scope user --dry-run
   python scripts/install.py --host all --scope project --uninstall
@@ -85,6 +86,12 @@ def is_reparse_dir(path: str) -> bool:
     return bool(attrs & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)) and not os.path.islink(path)
 
 
+def make_junction(target: str, link: str) -> None:
+    """A directory junction (`mklink /J`): no privilege needed, local drives only. Windows only."""
+    import _winapi  # noqa: PLC0415 (exists on Windows only)
+    _winapi.CreateJunction(os.path.abspath(target), os.path.abspath(link))
+
+
 def refuse_reparse_points(root: str) -> None:
     """Check a whole folder before copying it: a junction anywhere inside a foreign
     folder would make the copy pull files from outside it. Symlinks are copied as links
@@ -154,6 +161,8 @@ class Installer:
         self.check_target(path, link_ok=True)
         if os.path.islink(path) or os.path.isfile(path):
             os.remove(path)
+        elif is_reparse_dir(path):
+            os.rmdir(path)  # a junction: removes the link itself, never the folder it points at
         elif os.path.isdir(path):
             shutil.rmtree(path)
 
@@ -173,8 +182,9 @@ class Installer:
         junction) to make the installer copy, back up or delete files outside it.
         Every write, backup and removal calls this first. Project paths, parent folders
         included, must resolve inside the project; a target may itself be a link only
-        when the caller removes or backs up the link without following it (link_ok)."""
-        is_link = os.path.islink(path)
+        when the caller removes or backs up the link without following it (link_ok). A directory
+        junction counts as a link here: `--link` makes one on Windows when symlinks are refused."""
+        is_link = os.path.islink(path) or is_reparse_dir(path)
         if is_link and not link_ok:
             raise SystemExit(f"refusing to write through a link: {path}")
         if not os.path.abspath(path).startswith(os.path.abspath(self.project) + os.sep):
@@ -197,7 +207,7 @@ class Installer:
 
     # ------------------------------------------------------------ skill folder
     def owns_skill_dir(self, dest: str) -> bool:
-        if os.path.islink(dest):
+        if os.path.islink(dest) or is_reparse_dir(dest):  # a symlink or junction made by --link
             return os.path.realpath(dest) == os.path.realpath(SKILL_SRC)
         return os.path.isfile(os.path.join(dest, MARKER))
 
@@ -207,7 +217,8 @@ class Installer:
             self.say("skip", f"{dest} (already handled for another host)")
             return
         self.done.add(dest)
-        if os.path.realpath(dest) == os.path.realpath(SKILL_SRC) and not os.path.islink(dest):
+        own_link = os.path.islink(dest) or is_reparse_dir(dest)
+        if os.path.realpath(dest) == os.path.realpath(SKILL_SRC) and not own_link:
             self.say("skip", f"{dest} is this repository's skill folder itself")
             return
         self.check_target(dest, link_ok=True)
@@ -240,6 +251,8 @@ class Installer:
         self.write_text(os.path.join(dest, MARKER), json.dumps(marker, indent=2) + "\n")
 
     def _try_link(self, dest: str) -> bool:
+        """A symlink to this checkout; on Windows without Developer Mode (symlinks need a privilege)
+        a directory junction, which any user may create on a local drive; a copy only when both fail."""
         self.say("link", f"{dest} -> {SKILL_SRC}")
         if self.dry_run:
             return True
@@ -248,8 +261,16 @@ class Installer:
             os.symlink(SKILL_SRC, dest, target_is_directory=True)
             return True
         except OSError as exc:
-            self.say("fallback", f"symlink not permitted ({exc.__class__.__name__}); copying")
-            return False
+            reason = f"symlink not permitted ({exc.__class__.__name__})"
+        if os.name == "nt":
+            try:
+                make_junction(SKILL_SRC, dest)
+                self.say("junction", f"{reason}; {dest} is a directory junction to the checkout")
+                return True
+            except OSError as exc:
+                reason += f", junction failed ({exc.__class__.__name__})"
+        self.say("fallback", f"{reason}; copying: reinstall after each change to the checkout")
+        return False
 
     def uninstall_skill(self, host: str, scope: str) -> None:
         dest = os.path.join(self.resolve(SKILL_DIRS[(host, scope)], scope), NAME)
@@ -408,22 +429,46 @@ def replace_block(text: str, block: str) -> str:
     return (text.rstrip("\n") + "\n\n" if text.strip() else "") + block
 
 
+def parse_hosts(values: list[str]) -> tuple[str, ...]:
+    """`--host claude --host codex`, `--host claude,codex` and `--host all` -> hosts in the order given,
+    each once. An unknown name raises ValueError: a typo never installs a subset silently."""
+    hosts: list[str] = []
+    for value in values:
+        for name in (part.strip().lower() for part in value.split(",")):
+            if not name:
+                continue
+            if name not in HOSTS + ("all",):
+                raise ValueError(f"unknown host {name!r}; use {', '.join(HOSTS)} or all")
+            for host in HOSTS if name == "all" else (name,):
+                if host not in hosts:
+                    hosts.append(host)
+    if not hosts:
+        raise ValueError("--host needs at least one host")
+    return tuple(hosts)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0],
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--host", required=True, choices=HOSTS + ("all",))
+    ap.add_argument("--host", required=True, action="append", metavar="HOST",
+                    help=f"one of {', '.join(HOSTS)} or all; repeat it or give a comma list "
+                         "(--host claude --host codex, --host claude,codex)")
     ap.add_argument("--scope", default="user", choices=("user", "project"))
     ap.add_argument("--project", default=os.getcwd(), help="project folder for --scope project (default: cwd)")
     ap.add_argument("--home", default=os.path.expanduser("~"), help="home folder for --scope user (default: ~)")
     ap.add_argument("--dry-run", action="store_true", help="print the plan, change nothing")
     ap.add_argument("--uninstall", action="store_true", help="remove what this tool installed")
-    ap.add_argument("--link", action="store_true", help="symlink the skill folder to this checkout instead of copying")
+    ap.add_argument("--link", action="store_true",
+                    help="link the skill folder to this checkout instead of copying it: a symlink, or a "
+                         "directory junction on Windows when symlinks need Developer Mode")
     ap.add_argument("--no-agents", action="store_true", help="skip Claude/Codex subagent files")
     ap.add_argument("--with-instructions", action="store_true",
                     help="also add pointer instructions (AGENTS.md, Cursor rule, GEMINI.md, Copilot); project scope")
     args = ap.parse_args(argv)
-
-    hosts = HOSTS if args.host == "all" else (args.host,)
+    try:
+        hosts = parse_hosts(args.host)
+    except ValueError as exc:
+        ap.error(str(exc))
     inst = Installer(args.home, args.project, args.dry_run, args.link)
     for host in hosts:
         if args.uninstall:

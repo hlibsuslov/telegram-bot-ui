@@ -286,10 +286,10 @@ python scripts/install.py --host all --scope user --dry-run
 
 | Параметр | Що означає |
 |---|---|
-| `--host claude\|codex\|cursor\|gemini\|copilot\|all` | для яких агентів установлювати |
+| `--host claude\|codex\|cursor\|gemini\|copilot\|all` | для яких агентів установлювати; можна повторити або дати список (`--host claude --host codex`, `--host claude,codex`); невідома назва — помилка |
 | `--scope user\|project` | у домашню теку або в один репозиторій (`--project <path>` — для іншого репозиторію) |
 | `--with-instructions` | додає короткий блок-покажчик у `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md` або правило Cursor (лише для рівня проєкту) |
-| `--link` | створює символьне посилання на клон замість копіювання, тож оновлення — це просто `git pull` |
+| `--link` | посилання на клон замість копіювання, тож оновлення — це просто `git pull`: символьне посилання, а на Windows без режиму розробника — directory junction |
 | `--uninstall` | вилучає лише те, що створив інсталятор |
 | `--dry-run` | показує план і нічого не змінює |
 

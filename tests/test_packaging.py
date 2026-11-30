@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 import _paths  # noqa: F401  (adds scripts/ to sys.path)
 
@@ -406,17 +407,82 @@ class InstallerTest(unittest.TestCase):
         self.assertIn("not installed by this tool", out)
         self.assertTrue(os.path.isdir(foreign))
 
-    def test_link_mode_points_at_checkout_or_falls_back(self):
+    def test_link_mode_points_at_checkout(self):
         out = self.run_install("--host", "codex", "--scope", "project", "--link", "--no-agents")
         dest = self.p(".agents", "skills", "telegram-bot-ui")
-        if os.path.islink(dest):
-            self.assertEqual(os.path.realpath(dest), os.path.realpath(SKILL))
-            self.run_install("--host", "codex", "--scope", "project", "--uninstall")
-            self.assertTrue(os.path.isfile(os.path.join(SKILL, "SKILL.md")), "uninstall must not follow the link")
-            self.assertFalse(os.path.lexists(dest))
-        else:
+        linked = os.path.islink(dest) or install.is_reparse_dir(dest)
+        if os.name == "nt":
+            self.assertTrue(linked, f"Windows gets a symlink or a junction, never a silent copy (#45):\n{out}")
+        if not linked:  # a POSIX system that refuses symlinks: the copy is announced
             self.assertIn("fallback", out)
             self.assertTrue(os.path.isfile(os.path.join(dest, "SKILL.md")))
+            return
+        self.assertEqual(os.path.realpath(dest), os.path.realpath(SKILL))
+        again = self.run_install("--host", "codex", "--scope", "project", "--link", "--no-agents")
+        self.assertIn("update", again, "its own link is replaced, never moved aside as a foreign folder")
+        self.assertFalse(os.path.exists(self.p(".agents", "skill-backups")))
+        self.run_install("--host", "codex", "--scope", "project", "--uninstall")
+        self.assertTrue(os.path.isfile(os.path.join(SKILL, "SKILL.md")), "uninstall must not follow the link")
+        self.assertFalse(os.path.lexists(dest))
+
+    @unittest.skipUnless(os.name == "nt", "directory junctions exist only on Windows")
+    def test_link_falls_back_to_a_junction_when_symlinks_are_refused(self):
+        def refuse(*args, **kwargs):
+            raise OSError(1314, "A required privilege is not held by the client")
+        dest = self.h(".claude", "skills", "telegram-bot-ui")
+        with mock.patch.object(install.os, "symlink", refuse):
+            out = self.run_install("--host", "claude", "--scope", "user", "--link", "--no-agents")
+            self.assertIn("junction", out)
+            self.assertNotIn("copying", out)
+            self.assertTrue(install.is_reparse_dir(dest))
+            self.assertFalse(os.path.exists(os.path.join(dest, install.MARKER)), "a live link, not a copy")
+            self.assertEqual(os.path.realpath(dest), os.path.realpath(SKILL))
+            self.assertTrue(install.Installer(self.home, self.project, False, True).owns_skill_dir(dest))
+            again = self.run_install("--host", "claude", "--scope", "user", "--link", "--no-agents")
+            self.assertIn("update", again)
+        self.run_install("--host", "claude", "--scope", "user", "--uninstall", "--no-agents")
+        self.assertFalse(os.path.lexists(dest))
+        self.assertTrue(os.path.isfile(os.path.join(SKILL, "SKILL.md")), "removing the junction keeps the checkout")
+
+    def test_a_junction_to_somewhere_else_is_not_ours(self):
+        outside = os.path.join(self.tmp.name, "outside")
+        os.makedirs(outside)
+        dest = self.h(".claude", "skills", "telegram-bot-ui")
+        os.makedirs(os.path.dirname(dest))
+        self.make_junction(dest, outside)
+        try:
+            self.assertFalse(install.Installer(self.home, self.project, False, False).owns_skill_dir(dest))
+            out = self.run_install("--host", "claude", "--scope", "user", "--uninstall", "--no-agents")
+            self.assertIn("not installed by this tool", out)
+            self.assertTrue(install.is_reparse_dir(dest))
+        finally:
+            os.rmdir(dest)
+
+    def test_repeated_or_comma_hosts_install_every_host(self):
+        for hosts in (["--host", "claude", "--host", "codex"], ["--host", "claude,codex"]):
+            with self.subTest(hosts=hosts):
+                out = self.run_install(*hosts, "--scope", "user", "--no-agents")
+                self.assertIn("for claude, codex", out)
+                for folder in (self.h(".claude", "skills", "telegram-bot-ui"), self.h(".agents", "skills", "telegram-bot-ui")):
+                    self.assertTrue(os.path.isfile(os.path.join(folder, "SKILL.md")), folder)
+                self.run_install(*hosts, "--scope", "user", "--uninstall")
+                self.assertFalse(os.path.lexists(self.h(".claude", "skills", "telegram-bot-ui")))
+
+    def test_parse_hosts(self):
+        self.assertEqual(install.parse_hosts(["codex", "claude,codex"]), ("codex", "claude"))
+        self.assertEqual(install.parse_hosts(["all"]), install.HOSTS)
+        self.assertEqual(install.parse_hosts(["Claude, gemini"]), ("claude", "gemini"))
+        for bad in (["codx"], [","], ["claude", "cursr"]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                install.parse_hosts(bad)
+
+    def test_an_unknown_host_fails_loudly(self):
+        with self.assertRaises(SystemExit) as ctx, contextlib.redirect_stderr(io.StringIO()) as err:
+            quiet(install.main, ["--home", self.home, "--project", self.project,
+                                 "--host", "claude", "--host", "codx", "--no-agents"])
+        self.assertEqual(ctx.exception.code, 2)
+        self.assertIn("unknown host 'codx'", err.getvalue())
+        self.assertFalse(os.path.lexists(self.h(".claude", "skills", "telegram-bot-ui")), "nothing installed")
 
     def test_replace_block(self):
         block = f"{ba.BEGIN_MARK}\nX\n{ba.END_MARK}\n"

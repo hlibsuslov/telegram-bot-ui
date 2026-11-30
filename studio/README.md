@@ -14,7 +14,9 @@ Format and rules: [docs/contract.md](docs/contract.md).
 
 - Python 3.12+ (Windows: `py -3`), standard library only for the CLI, the Studio server and
   the raw adapter.
-- Node 22.18+ and npm to build the Studio client once (`studio/web`).
+- Node 22.18+ and the npm it ships with (npm 10.9 or newer, npm 11 and 12 included) to build the
+  Studio client once (`studio/web`). No pinned npm is needed; if `npm ci` reports a package
+  "Missing ... from lock file", the lockfile is stale: report it, don't install another npm.
 - aiogram 3.31.0 for the aiogram adapter only:
   `py -3 -m pip install -r skills/telegram-bot-ui/examples/python/sdk_aiogram/requirements.txt`.
 
