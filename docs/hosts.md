@@ -266,9 +266,26 @@ installed skill; `scripts/install.py --with-instructions` inserts it between
 `<!-- telegram-bot-ui:begin -->` / `<!-- telegram-bot-ui:end -->` markers and removes it on
 `--uninstall`.
 
+## Installing from a clone: `scripts/install.py`
+
+- **Several hosts at once:** repeat `--host` or give a comma list: `--host claude --host codex`
+  and `--host claude,codex` install both, in that order, each once; `--host all` installs every
+  host. An unknown name (`--host codx`) stops with an error before anything is written.
+- **`--link`** makes the installed skill folder point at the clone, so an edit in the clone is
+  live without reinstalling. It tries a symlink first. On Windows a symlink needs Developer Mode
+  or an administrator; without it the installer makes a **directory junction** (`mklink /J`),
+  which any user may create on a local drive, and says `junction` in its log. Only when both
+  fail does it copy, and it says so (`fallback … copying: reinstall after each change`).
+- A symlink or junction that points at this clone counts as the installer's own: a second run
+  replaces it, `--uninstall` removes the link itself and never the clone behind it. A junction
+  that points anywhere else is foreign and is left alone. Copies keep their reparse-point guard:
+  a foreign folder holding a junction is refused rather than backed up.
+
 ## What was executed vs. read
 
 - Executed locally: `claude plugin validate` on this repository (see `tests/` and the
   README evidence section for the result), `gemini --version`, `codex --version`.
+  `install.py --link` on Windows 11 without Developer Mode (2026-11-30): the symlink is refused
+  (`WinError 1314`), the junction is made, updated and removed (`tests/test_packaging.py`).
 - Read only (docs): everything else. Copilot CLI, Cursor, Antigravity, Devin and Cline
   were not installed on the check machine; their behaviour is as documented, not observed.

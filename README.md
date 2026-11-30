@@ -283,10 +283,10 @@ python scripts/install.py --host all --scope user --dry-run
 
 | Option | Meaning |
 |---|---|
-| `--host claude\|codex\|cursor\|gemini\|copilot\|all` | which agents to install for |
+| `--host claude\|codex\|cursor\|gemini\|copilot\|all` | which agents to install for; repeat it or give a list (`--host claude --host codex`, `--host claude,codex`); an unknown name is an error |
 | `--scope user\|project` | your home folder, or one repository (`--project <path>` for another one) |
 | `--with-instructions` | adds a short pointer block to `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md` or a Cursor rule (project scope only) |
-| `--link` | symlinks to the clone instead of copying, so `git pull` is the whole update |
+| `--link` | links to the clone instead of copying, so `git pull` is the whole update: a symlink, or a directory junction on Windows without Developer Mode |
 | `--uninstall` | removes only what the installer created |
 | `--dry-run` | prints the plan and changes nothing |
 
