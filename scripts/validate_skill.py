@@ -420,8 +420,11 @@ def check_commands(root: str, repo: str, errors: list[str]) -> None:
     floor = os.path.join(root, "references", "floor.md")
     if not os.path.isfile(floor):
         errors.append("references/floor.md not found.")
-    elif os.path.getsize(floor) > FLOOR_MAX_BYTES:
-        errors.append(f"references/floor.md is {os.path.getsize(floor)} bytes (> {FLOOR_MAX_BYTES}).")
+    else:  # counted like SKILL.md: UTF-8 with \n line ends, so a CRLF checkout measures the same as CI
+        with open(floor, encoding="utf-8") as fh:
+            floor_bytes = len(fh.read().encode("utf-8"))
+        if floor_bytes > FLOOR_MAX_BYTES:
+            errors.append(f"references/floor.md is {floor_bytes} bytes (> {FLOOR_MAX_BYTES}).")
     routing = _load_json(repo, "adapters/routing.json", errors)
     for role in (routing or {}).get("roles", []):
         for verb in role.get("verbs", []):

@@ -7,7 +7,8 @@ bot_api: "10.5"
 # Microcopy: message texts, titles, captions, button labels
 
 Text is the bot's primary interface. This is the first layer to fix and the one
-that most often makes color and emoji unnecessary.
+that most often makes color and emoji unnecessary. How the lines of a screen are cut,
+ordered, broken and formatted, part by part: [screen-composition.md](screen-composition.md).
 
 ## Rewriting an existing text — the safe procedure
 

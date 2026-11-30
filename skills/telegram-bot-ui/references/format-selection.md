@@ -10,6 +10,8 @@ bot_api: "10.4"
 > scan, act, read, keep — not by which format is richest. Real tables remain the first choice
 > for genuinely tabular data (compare across columns); a short list of facts stays a list.
 > Verified against Bot API 10.4 on 2026-11-12. Match the project's existing formatter.
+> Decide per part, not per message: the screen pass gives every part of a screen its element and
+> then the whole screen its surface ([screen-composition.md](screen-composition.md) §4-§5).
 
 ## Choosing the surface
 

@@ -39,6 +39,10 @@ Commands this role carries out, with their playbooks (relative to `<skill-dir>`;
    - publishing: explicit approval bound to the exact content, idempotent publish;
    - agent-operated bots: operator allowlist, inbound text treated as data (prompt
      injection), approvals bound to one action and expiring;
+   - every changed screen passes the screen pass (`references/screen-composition.md`):
+     `tgui.py check screen` on its payload or `tgui.py screen scan` on the changed handler and
+     locale files shows no warning (emoji bullets, plain section labels, a buried price, text
+     about the buttons, bare URLs, pseudo-tables);
    - every Bot API method, type and field exists in the catalog or the official docs;
    - a bot-ui map in the project: `tgui.py map validate` passes; a `rich.html` screen binds
      its `<tg-button action="...">` to its own actions, each action in one place only;

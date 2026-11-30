@@ -16,7 +16,8 @@ Every user sees this message, usually once, and it decides whether the bot gets 
 is a designed screen, not a greeting. The empty chat (the bot description) has already said what
 the bot is. The welcome says what to do now, and gets the user to the first useful result in one
 tap. Design it per scenario: who arrives, from where, wanting what. Never write one generic
-"Welcome!" for every case.
+"Welcome!" for every case. Its text goes through the screen pass like every screen
+([screen-composition.md](screen-composition.md)); this page adds what is special about the first one.
 
 ## Contents
 

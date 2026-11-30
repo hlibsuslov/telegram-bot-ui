@@ -8,6 +8,8 @@ status card, send a report or a file, coding-agent hooks, an MCP server for Tele
 - Pick the pattern and build it: `references/agent-operated-bots.md` ("Pick the pattern" first).
 - Security, always: `references/agent-bot-security.md` (allowlist by numeric id, approval
   binding, prompt injection, token redaction).
+- What each message looks like: the screen pass, `references/screen-composition.md` (title, parts,
+  facts, a link instead of a bare URL; `tgui.py check screen`).
 
 ## Steps
 

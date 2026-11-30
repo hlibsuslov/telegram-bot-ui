@@ -38,9 +38,10 @@ Commands this role carries out, with their playbooks (relative to `<skill-dir>`;
 4. Preserve `callback_data`, URLs, deep links, handler routing and localization keys
    unless the user asked to change them; if a change is unavoidable, migrate every
    handler in the same change.
-5. Read `references/floor.md` before the first edit. Validate payloads before running
-   anything: `tgui.py check keyboard|rich|widget|payload <file>`, and `tgui.py check changed`
-   before you report.
+5. Read `references/floor.md` before the first edit. Build every screen through the screen
+   pass (`references/screen-composition.md`; `tgui.py screen render` or `tgkit/screen.py`).
+   Validate payloads before running anything: `tgui.py check screen|keyboard|rich|widget|payload
+   <file>` (`tgui.py screen scan` for texts in code), and `tgui.py check changed` before you report.
 6. Add tests with the project's existing test setup (`references/testing-playbook.md`)
    and run the project's lint, typecheck and tests. Iterate until green.
 7. Subscribe new update types in `allowed_updates` and route them; give every long

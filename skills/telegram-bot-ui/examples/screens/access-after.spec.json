@@ -1,0 +1,16 @@
+{
+  "kind": "screen-spec",
+  "screen": "course.access_granted",
+  "lang": "ru",
+  "title": "Доступ открыт",
+  "icon": "✅",
+  "subject": "Курс «Утренний тонус» · 37 дней",
+  "sections": [
+    {"block": {"type": "facts", "items": [
+      ["Действует до", {"time": 1799236800, "format": "D", "text": "6 января 2027"}]
+    ]}}
+  ],
+  "buttons": [
+    [{"text": "Открыть канал с тренировками", "url": "https://t.me/+invite_link_for_this_buyer", "style": "primary"}]
+  ]
+}

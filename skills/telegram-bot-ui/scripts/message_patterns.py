@@ -33,7 +33,8 @@ CATALOG = os.path.join(SKILL, "data", "message-patterns.json")
 sys.path.insert(0, os.path.join(SKILL, "examples", "python"))
 from tgkit import notify  # noqa: E402
 
-EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿⬀-⯿⌚-⏿←-⇿]️?")
+# A skin-tone modifier (U+1F3FB-1F3FF) belongs to the emoji before it: 🫰🏻 is one emoji, not two.
+EMOJI = re.compile("[\U0001F300-\U0001F3FA\U0001F400-\U0001FAFF☀-➿⬀-⯿⌚-⏿←-⇿]️?[\U0001F3FB-\U0001F3FF]?")
 TAG = re.compile(r"<[^>]+>")
 PRE = re.compile(r"<pre>.*?</pre>", re.S)
 RULE_LINE = re.compile(r"^\s*([━─—–\-=_~*•·➖▬═.]|[\U0001F300-\U0001FAFF☀-➿]️?)\1{2,}\s*$")

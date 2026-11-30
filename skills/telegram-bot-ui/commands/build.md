@@ -5,6 +5,9 @@ booking, support, onboarding, learning, community, inline mode, a business accou
 
 ## Read
 
+- Every screen the product sends: `references/screen-composition.md`, the screen pass (parts,
+  an element per part, regular or Rich, actions, line breaks), rendered with `tgui.py screen render`
+  or `tgkit/screen.py` and checked with `tgui.py check screen`.
 - First: `references/example-library.md` and `tgui.py examples --query "<intent>" [--context
   private|group|channel|inline|business|mini-app]`. A family's "Read first" names the guide and
   runtime that supersede its older recipes.
@@ -36,7 +39,9 @@ booking, support, onboarding, learning, community, inline mode, a business accou
 3. Build in the user's project with its helpers; never edit the installed library.
 4. Every flow: happy path, error, retry, back, stale button, audience on failure. Payments: the
    Payments line of `references/floor.md` is mandatory.
-5. Tests with the project's setup; `tgui.py check changed`; the project's checks.
+5. Tests with the project's setup; `tgui.py check screen` on every screen's payload (or `tgui.py
+   screen scan` on the handler and locale files) until no warnings; `tgui.py check changed`; the
+   project's checks.
 
 ## Without scripts
 

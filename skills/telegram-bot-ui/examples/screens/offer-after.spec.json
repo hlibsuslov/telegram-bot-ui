@@ -1,0 +1,21 @@
+{
+  "kind": "screen-spec",
+  "screen": "course.offer",
+  "lang": "ru",
+  "title": "Курс «Утренний тонус»",
+  "subject": ["20 мини-комплексов по 10 минут · ", {"b": "990 Kč"}],
+  "sections": [
+    {"block": {"type": "bullets", "items": [
+      "Пресс, ягодицы и осанка",
+      "Видео в закрытом Telegram-канале",
+      "37 дней доступа: 30 + 7 в подарок"
+    ]}},
+    {"title": "Что понадобится", "fold": true,
+     "block": {"type": "paragraph", "text": "Гиря 4–6 кг, коврик, роллер, фитнес-резинки, пилатес-мяч"}}
+  ],
+  "footer": "Канал откроется сразу после оплаты.",
+  "buttons": [
+    [{"text": "Оплатить 990 Kč", "callback_data": "course:buy", "style": "primary"}],
+    [{"text": "← Назад", "callback_data": "menu:courses"}]
+  ]
+}

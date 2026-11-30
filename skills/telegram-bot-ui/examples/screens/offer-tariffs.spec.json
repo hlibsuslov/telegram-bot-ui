@@ -1,0 +1,21 @@
+{
+  "kind": "screen-spec",
+  "screen": "course.offer_tariffs",
+  "lang": "ru",
+  "title": "Курс «Утренний тонус»",
+  "subject": "20 мини-комплексов по 10 минут: пресс, ягодицы, осанка",
+  "sections": [
+    {"title": "Тарифы", "block": {"type": "table",
+      "header": ["Тариф", "Доступ", "Подарок", "Цена"],
+      "rows": [["Старт", "30 дней", "+7 дней", "990 Kč"], ["Курс + поддержка", "90 дней", "+14 дней", "2 490 Kč"]],
+      "right": [3]}},
+    {"title": "Что понадобится", "fold": true,
+     "block": {"type": "bullets", "items": ["Гиря 4–6 кг", "Коврик и роллер", "Фитнес-резинки", "Пилатес-мяч"]}}
+  ],
+  "footer": "Канал откроется сразу после оплаты.",
+  "buttons": [
+    [{"text": "Старт · 990 Kč", "callback_data": "course:buy:start", "style": "primary"}],
+    [{"text": "С поддержкой · 2 490 Kč", "callback_data": "course:buy:plus"}],
+    [{"text": "← Назад", "callback_data": "menu:courses"}]
+  ]
+}

@@ -6,7 +6,8 @@ a published post.
 ## Read
 
 - What the post looks like, per type; buttons and emoji in channels; comments:
-  `references/channel-post-design.md`.
+  `references/channel-post-design.md`, on top of the screen pass for its parts, line breaks and
+  emphasis (`references/screen-composition.md` §3-§8).
 - The pipeline: `references/publishing-pipeline.md` §1-7 (content model → render → validate →
   preview → approve → publish once → edit, pin, copy) and §12 (operating checklist).
 - Many recipients, rate limits, per-recipient failures: `references/channels-and-broadcasting.md`.
