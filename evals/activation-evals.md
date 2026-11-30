@@ -121,6 +121,9 @@ description is updated.
 | NA1 | en | "Our bot's alerts and daily reports look messy. Give every notification a proper structure." | no | `references/message-patterns.md` |
 | NA2 | ru | "Переделай уведомления бота: заголовок с эмодзи и парой жирных слов, отступ и аккуратный текст — для статистики, заказов и товаров." | no | `references/message-patterns.md` |
 | NA3 | uk | "Які шаблони сповіщень потрібні нашому боту доставки і як їх оформити?" | no | `references/message-patterns.md` |
+| SA1 | ru | "Экран оплаты курса в боте выглядит глупо: галочки в каждой строке, цена в самом низу, всё сплошным текстом. Перерисуй грамотно и минималистично." | no | `references/screen-composition.md` |
+| SA2 | en | "Our bot's screens are walls of text with emoji bullets. Lay each one out properly: headings, spacing, links, tables where they fit." | no | `references/screen-composition.md` |
+| SA3 | uk | "Підтвердження оплати в боті некрасиве: зайві емодзі, «натисніть кнопку нижче», дата цифрами. Оформи цей екран нормально." | no | `references/screen-composition.md` |
 
 ## Positive — Channel publishing (should activate)
 

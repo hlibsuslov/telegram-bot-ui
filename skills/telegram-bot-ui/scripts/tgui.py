@@ -15,7 +15,8 @@ Project state (read and written in the user's bot repository, --root, default ".
 Tools (pass-through to the skill's scripts; every group takes --help):
   lookup   card|show|search|accepts|skeleton|since|version  Bot API catalog
   webapp   show|search|since|gates|theme|meta|check|sync  Telegram.WebApp catalog
-  check    payload|keyboard|rich|widget|copy|icons|miniapp|refs|welcome FILE ...
+  check    payload|keyboard|rich|widget|copy|icons|miniapp|refs|welcome|screen FILE ...
+  screen   parts|check|render|scan                     the screen pass: every part of a screen, its element
   examples --query "<intent>" [--context ...] [--json]
   profile  probe|scaffold|check                         style profile
   map      init|import|list|show|validate|patch|set|apply-patch|simulate|render|build|studio|
@@ -70,11 +71,13 @@ PASS = {
     "mcp": ["bot_ui_mcp.py"],
     "data": ["data_view.py"],
     "patterns": ["message_patterns.py"],
+    "screen": ["screen_pass.py"],
 }
 SUB = {
     "check": {"payload": "validate_payload.py", "keyboard": "validate_keyboard.py", "rich": "validate_rich.py",
               "widget": "validate_widget.py", "copy": "audit_copy.py", "icons": "audit_icons.py",
-              "miniapp": "miniapp_lint.py", "refs": "validate_references.py", "welcome": "validate_welcome.py"},
+              "miniapp": "miniapp_lint.py", "refs": "validate_references.py", "welcome": "validate_welcome.py",
+              "screen": "screen_pass.py"},
     "widget": {"build": "build_widget.py", "preview": "preview_widget.py", "lint": "widget_lint.py",
                "design": "widget_design.py"},
     "miniapp": {"lint": "miniapp_lint.py", "rework": "miniapp_rework.py", "layout": "miniapp_layout.py",
@@ -633,7 +636,10 @@ def check_file(full: str, seen: set | None = None) -> tuple[str, int, str] | Non
         if "unrecognised markup" not in out:
             return "check keyboard", code, out
     if ext == ".json":
-        return _check_telegram_json(full, text)
+        res = _check_telegram_json(full, text)
+        if res:
+            return res
+        return _screen_scan(full)  # a locale file: its message texts get the screen pass
     if ext == ".md" and _is_post(text):
         code, out = _capture("tg_post.py", ["validate", full])
         return "post validate", code, out
@@ -643,7 +649,39 @@ def check_file(full: str, seen: set | None = None) -> tuple[str, int, str] | Non
     if ext in (".html", ".js", ".jsx", ".ts", ".tsx") and "Telegram.WebApp" in text:
         code, out = _capture("miniapp_lint.py", [full])
         return "check miniapp", code, out
+    if ext in SCREEN_CODE_EXT and TELEGRAM_MARK.search(text):
+        return _screen_scan(full)
     return None
+
+
+SCREEN_CODE_EXT = {".py", ".js", ".jsx", ".mjs", ".ts", ".tsx"}
+
+
+def _screen_scan(full: str) -> tuple[str, int, str] | None:
+    """The screen pass over the message texts in a code or locale file (advice: exit 0), or None when it
+    holds no screen-like text or nothing to say."""
+    _sys_path()
+    try:
+        import screen_pass
+        found = screen_pass.scan_file(full)
+    except Exception:  # advice must never break a check run
+        return None
+    if not found:
+        return None
+    head = (f"WARN: {len(found)} screen warning(s) in {len(set(f['where'] for f in found))} text(s): "
+            f"`tgui.py screen scan {os.path.basename(full)}` lists all (references/screen-composition.md)")
+    return "screen scan", 0, "\n".join([head] + [f"WARN: {f['code']} {f['where']}: {f['message']}" for f in found])
+
+
+def _screen_lines(doc) -> list[str]:
+    """Screen-pass warnings for the texts of a request file, as WARN lines (they never fail the check)."""
+    _sys_path()
+    try:
+        import screen_pass
+        found = screen_pass.check_doc(doc)
+    except Exception:
+        return []
+    return [f"WARN: screen {f['code']} {f['where']}: {f['message']}" for f in found if f["level"] == "warning"]
 
 
 def _request_steps(doc) -> list[tuple[str, dict]]:
@@ -677,6 +715,7 @@ def _check_telegram_json(full: str, text: str) -> tuple[str, int, str] | None:
                 lines += [f"FAIL: {method} rich_message: {e}" for e in errors]
                 lines += [f"WARN: {method} rich_message: {w}" for w in warnings]
                 code = code or int(bool(errors))
+        lines += _screen_lines(doc)
         return "check payload", code, "\n".join(lines)
     if isinstance(doc, dict) and (isinstance(doc.get("rich_message"), dict) or (
             sum(k in doc for k in ("html", "markdown", "blocks")) == 1 and RICH_MARK.search(text))):
@@ -746,7 +785,8 @@ def hook_post_edit(args) -> int:
             path = (event.get("tool_input") or {}).get("file_path")
         except ValueError:
             path = None
-    if not path or os.path.splitext(path)[1].lower() not in {".json", ".html", ".js", ".jsx", ".ts", ".tsx"}:
+    if not path or os.path.splitext(path)[1].lower() not in {".json", ".html", ".js", ".jsx", ".mjs", ".ts", ".tsx",
+                                                             ".py"}:
         return 0
     try:
         res = check_file(path)
@@ -995,6 +1035,8 @@ def main(argv: list[str] | None = None) -> int:
         args = rest[1:]
         if group == "sync" and rest[0] == "webapp":
             args = ["sync", *args]
+        if group == "check" and rest[0] == "screen":
+            args = ["check", *args]
         return _run(table[rest[0]], args)
     if group == "map":
         return run_map(rest)

@@ -30,7 +30,8 @@ the transitions between states. Only HTML widgets and Mini Apps have a layout of
 3. **Read only that command's playbook,** `commands/<verb>.md`. It names the reference
    sections to read; read nothing else up front.
 4. **Before the first edit** of code, payloads or `bot-ui/`, read `references/floor.md`.
-5. **Finish** with the playbook's Done, `tgui.py check changed --root <project>`, and a
+5. **Every screen** you touch: the screen pass, `references/screen-composition.md`.
+6. **Finish** with the playbook's Done, `tgui.py check changed --root <project>`, and a
    *Next step* line.
 
 ## Commands
@@ -113,13 +114,13 @@ One offline entry point, standard library only, no bot token:
 `py -3 <skill>/scripts/tgui.py <group> ...`; `--help` on every group. Exit codes: 0 ok,
 1 findings, 2 usage, 3 revision conflict, 4 refused. Groups: `context`, `next`, `doctor`,
 `findings`, `requests`, `check`, `lookup`, `webapp`, `examples`, `profile`, `map`, `post`,
-`emoji`, `mosaic`, `widget`, `miniapp`, `data`, `patterns`, `commands`, `agent`, `hook`, `mcp`, `sync`.
+`emoji`, `mosaic`, `widget`, `miniapp`, `data`, `patterns`, `screen`, `commands`, `agent`, `hook`, `mcp`,
+`sync`.
 Online only: `sync`, `emoji library`, pack import. Run them; don't read their source. Libraries: `examples/`
 (`tgkit` for Python and TS, SDK adapters). No Python: each playbook has a *Without scripts* path.
 
 ## Where knowledge lives
 
-`commands/` playbooks → `references/` (each opens with a summary, long ones with a contents
-list; all in `references/INDEX.md`) → `recipes/` via `tgui.py examples` → `data/` via
-`tgui.py lookup` and `webapp`. Trust: official Telegram docs → changelog → SDK docs → SDK
+`commands/` playbooks → `references/` (summaries in `references/INDEX.md`) → `recipes/` via
+`tgui.py examples` → `data/` via `tgui.py lookup` and `webapp`. Trust: official Telegram docs → changelog → SDK docs → SDK
 source → issues → articles; the catalog is a dated snapshot, `doctor` says when to refresh it.

@@ -92,6 +92,7 @@ and by `tgui.py check changed`; the judgement part is yours.
 - **Words before pixels.** Text, then structure, then layout, then color and icons. No
   decorative color; at most one `primary` per screen. Never meaning by color or emoji alone:
   the interface works in plain text and in clients that ignore new fields.
+- **Screen pass** on every screen you touch (`screen-composition.md`); `check screen` clean.
 - **Never invent** a method, field, limit or `custom_emoji_id`. Check `tgui.py lookup show
   <Symbol>` and the installed SDK; if the SDK lacks a field, upgrade or use an isolated raw
   payload path, never drop the field silently.
@@ -153,7 +154,7 @@ browser preview.
 
 ### Definition of done
 
-Screen/state map made for the screens in scope · real defects fixed text-first · every button
+Screen/state map and screen pass for the screens in scope · real defects fixed text-first · every button
 has one action and a meaning-based `style` · custom emoji resolved, one family, safe fallback ·
 every tap acknowledged, long work given honest progress, streams finalized and Stop handled ·
 audiences preserved on every failure path · posts and payments published once, approved where
@@ -169,7 +170,7 @@ verified" date stated (`references/consistency-and-review.md`).
 - `SKILL.md` section "Tools" (routing to files that are not available here).
 - `SKILL.md` section "Where knowledge lives" (routing to files that are not available here).
 - Commands: 13 file(s), listed in `llms.txt` at https://github.com/hlibsuslov/telegram-bot-ui.
-- References: 98 file(s), listed in `llms.txt` at https://github.com/hlibsuslov/telegram-bot-ui.
+- References: 99 file(s), listed in `llms.txt` at https://github.com/hlibsuslov/telegram-bot-ui.
 - Recipes: 82 file(s), listed in `llms.txt` at https://github.com/hlibsuslov/telegram-bot-ui.
-- Tools: 34 file(s), listed in `llms.txt` at https://github.com/hlibsuslov/telegram-bot-ui.
+- Tools: 35 file(s), listed in `llms.txt` at https://github.com/hlibsuslov/telegram-bot-ui.
 - Optional: 4 file(s), listed in `llms.txt` at https://github.com/hlibsuslov/telegram-bot-ui.

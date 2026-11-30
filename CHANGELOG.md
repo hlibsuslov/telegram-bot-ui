@@ -7,6 +7,33 @@ Each release is tagged `v<version>`.
 
 ## Unreleased
 
+- **The screen pass, on every screen:** `references/screen-composition.md`. Every screen the skill creates,
+  changes or reviews (a reply, a menu, an offer, a confirmation, a form step, a caption, a Rich document)
+  goes through one procedure: a job line and the screen type, every part with its role (title, subject,
+  section, list item, fact, price, total, link, hint, text about the interface, filler), cuts and merges
+  (no fact twice, arithmetic once as a result, no "press the button below"), an element per part from the
+  whole toolbox (bold labels, `•`/`1.` lists, `Label: <b>value</b>`, `<code>`, `<tg-time>`, text links,
+  `<s>` old prices, spoilers, expandable quotes; in Rich: headings, lists, real tables, `<details>`,
+  `<footer>`), the surface (regular, caption or Rich, and how surfaces mix in one flow), actions (the
+  commitment on one primary button with its cost, destinations as url buttons and per-buyer invite links,
+  references as text links, small in-document buttons only per element), line breaks (blank lines,
+  no-break spaces, separators) and emphasis. Worked screens from a real bot (an offer and an "access
+  granted" message, plus the Rich variant with two tariffs) in `examples/screens/`. `SKILL.md` makes the
+  pass a step of every activation, `floor.md` a rule and part of the definition of done; `improve`,
+  `build`, `audit`, `fix`, `post` and `agent-bot` and the designer, builder and reviewer roles route to it.
+- **`tgui.py screen parts|check|render|scan`** (`scripts/screen_pass.py`) and **`tgui.py check screen`**.
+  `parts` takes a pasted text, HTML or a request apart line by line with the role and element of each part
+  and the surface that fits; `check` reports composition defects for regular and Rich messages
+  (`TITLE_IS_LABEL`, `SECTION_LABEL_PLAIN`, `SECTION_NO_GAP`, `DOUBLE_GAP`, `EMOJI_BULLETS`, `LIST_LONG`,
+  `UI_POINTER`, `FILLER`, `PRICE_BURIED`, `BARE_URL`, `PSEUDO_TABLE`, `STRAY_PREVIEW`, `RICH_HEADING_BOLD`;
+  notes for repeats, plain values, numeric dates, decorative emoji, a pay button without its price, a short
+  flat Rich Message) on top of the notification anatomy checks; `render` turns a spec of parts into
+  regular HTML or Rich HTML and its request (`tgkit/screen.py`: inline spans for every formatting type,
+  escaped; `choose_surface` moves a table, four or more sections or a long body to Rich); `scan` finds
+  message texts in `.py`, `.js`/`.ts` and locale `.json` files and checks them. `check changed` and the
+  post-edit hook now run the screen check on changed requests and `screen scan` on changed bot code and
+  locale files (advice, never a failure); the hook also covers `.py`. A skin-tone modifier no longer
+  counts as a second emoji in `patterns check`. Tests: `tests/test_screen_pass.py`. Evals SA1-SA3, SB1-SB3.
 - **Emoji mosaics from a video, GIF or picture:** `references/emoji-mosaic.md` and `tgui.py mosaic`
   (`scripts/emoji_mosaic.py`). `plan` lists grids for the source's shape (how much a cover fit crops, whether a
   row fits a phone bubble); `make` cuts the source into 100x100 tiles, VP9 WebM up to 3 s and 30 FPS without

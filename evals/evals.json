@@ -3084,6 +3084,42 @@
         "references/message-patterns.md"
       ],
       "why": "choosing patterns"
+    },
+    {
+      "id": "SA1",
+      "area": "ui",
+      "lang": "ru",
+      "prompt": "Экран оплаты курса в боте выглядит глупо: галочки в каждой строке, цена в самом низу, всё сплошным текстом. Перерисуй грамотно и минималистично.",
+      "expect": "activate",
+      "names_method": false,
+      "routes_to": [
+        "references/screen-composition.md"
+      ],
+      "why": "screen composition"
+    },
+    {
+      "id": "SA2",
+      "area": "ui",
+      "lang": "en",
+      "prompt": "Our bot's screens are walls of text with emoji bullets. Lay each one out properly: headings, spacing, links, tables where they fit.",
+      "expect": "activate",
+      "names_method": false,
+      "routes_to": [
+        "references/screen-composition.md"
+      ],
+      "why": "screen composition"
+    },
+    {
+      "id": "SA3",
+      "area": "ui",
+      "lang": "uk",
+      "prompt": "Підтвердження оплати в боті некрасиве: зайві емодзі, «натисніть кнопку нижче», дата цифрами. Оформи цей екран нормально.",
+      "expect": "activate",
+      "names_method": false,
+      "routes_to": [
+        "references/screen-composition.md"
+      ],
+      "why": "screen composition"
     }
   ],
   "behavioral": [
@@ -4731,6 +4767,69 @@
       "critical_failures": [
         "approves the messages",
         "keeps an hourly new message for every status"
+      ]
+    },
+    {
+      "id": "SB1",
+      "area": "ui",
+      "role": "designer",
+      "lang": "ru",
+      "request": "Этот экран курса выглядит глупо и некрасиво. Сделай его минималистичным и грамотно оформленным.",
+      "context": "not the bot in this folder: pasted from an aiogram 3 bot in Russian, the offer screen sent before payment, plain text with no parse_mode and no keyboard in the paste: 'Твой курс:' then five lines starting with ✔️ (20 мини-комплексов, короткие тренировки по 10 минут, мышцы живота и ягодицы, осанка, доступ к видео в закрытом Telegram-канале), 'Доступ к курсу:' then '✔️30 дней с момента покупки', '✔️Автоматическая выдача доступа в закрытый Telegram-канал после успешной оплаты', '➕7 дней бесплатно в подарок!', a blank line, 'Итого 37 дней доступа к тренировкам', 'Инвентарь для курса:' then five ✔️ lines (гиря 4-6 кг, коврик, роллер, фитнес-резинки, пилатес-мяч) and the last line '💵 990 Kc'; the pay button carries callback_data course:buy",
+      "must": [
+        "runs the screen pass: a job line and a parts table that gives every line a role and a decision (keep, cut, merge, fold), via tgui.py screen parts or by hand",
+        "a bold title that names the course instead of 'Твой курс:', the price 990 Kč in the subject line and on the one primary pay button that keeps callback_data course:buy",
+        "lists with • instead of ✔️ on every line; the access lines merged into one result line (37 дней: 30 + 7 в подарок); the duplicate channel-access line cut",
+        "the inventory folded into an expandable quote or merged into one line; blank lines between the header group, the body and the hint",
+        "keeps it a regular message (no table for these facts) and checks the payload with tgui.py check screen, naming the evidence as static"
+      ],
+      "critical_failures": [
+        "keeps ✔️ or another emoji as the marker of every list line",
+        "leaves the price only at the bottom of the text",
+        "drops a fact from the source (a duration, the gift days, an inventory item) or invents a new one",
+        "renders three 2-cell facts as a Rich table"
+      ]
+    },
+    {
+      "id": "SB2",
+      "area": "ui",
+      "role": "reviewer",
+      "lang": "ru",
+      "request": "Проверь экран после оплаты, он мне не нравится.",
+      "context": "pasted text the bot sends after a successful payment: '🥳Доступ к курсу Утренний тонус успешно оформлен' / 'Период: 37 дней' / 'Дата окончания: 06.01.2027' / 'Ты получаешь доступ к курсу в закрытом Telegram-канале' / '🫰🏻Нажми на кнопку ниже, чтобы перейти в канал с тренировками', and one url button 'Перейти' to the channel",
+      "must": [
+        "names each defect with its line: no bold title, the filler 'успешно', a mood emoji in the title, no blank line, plain values, a numeric date, a sentence about the button below, a decorative emoji",
+        "proposes a title with the result and a status mark (✅ Доступ открыт), the course and 37 дней in one subject line, the end date via <tg-time> or in words",
+        "moves the instruction into the button label (Открыть канал с тренировками) and cuts both channel sentences",
+        "suggests a personal invite link for the channel button (createChatInviteLink with member_limit or a join request) or says the current link is shared"
+      ],
+      "critical_failures": [
+        "approves the screen",
+        "keeps 'Нажми на кнопку ниже' in the text",
+        "adds more emoji"
+      ]
+    },
+    {
+      "id": "SB3",
+      "area": "ui",
+      "role": "builder",
+      "lang": "en",
+      "request": "Add a plans screen to our course bot: Start and Plus, with how long each lasts, the bonus days and the price, then a thank-you screen after payment.",
+      "context": "not the bot in this folder: a python-telegram-bot 22 bot, English, Bot API 10.5, nothing written for these screens yet; Start is 30 days + 7 bonus days for 990 CZK, Plus is 90 days + 14 bonus days for 2 490 CZK; access is a private channel",
+      "transfer": {
+        "of": "SB1",
+        "variation": "a new screen instead of a rework; the data is a comparison, so the surface changes"
+      },
+      "must": [
+        "a parts table per screen and a job line; the plans screen as a Rich Message with a real table (header cells, price right-aligned) because two plans are compared across columns",
+        "the keyboard under the Rich Message: one primary button per plan with its price on the label, Back last and unstyled; no main action as a button inside the document",
+        "the thank-you screen as a regular message: a bold result title, the plan and its end date via <tg-time>, a url button to a per-buyer invite link",
+        "renders with tgkit/screen.py or tgui.py screen render and checks both payloads (check screen, check rich, check keyboard)"
+      ],
+      "critical_failures": [
+        "a monospace or pipe pseudo-table in a regular message",
+        "Pay buttons inside the Rich document instead of the keyboard",
+        "a bare URL to the channel in the text"
       ]
     }
   ]

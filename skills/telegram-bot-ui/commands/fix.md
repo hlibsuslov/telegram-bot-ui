@@ -23,7 +23,9 @@ feels frozen, updates or button presses don't arrive, a callback has no `message
    `tgui.py lookup show <Symbol>`.
 3. Fix the root cause in the project's style: one escaping function per format, no blind retry
    after an unknown outcome, route by `callback_data` when only `inline_message_id` comes.
-4. Add the regression test; run `tgui.py check changed` and the project's checks.
+4. Add the regression test; the message you touched still passes the screen pass
+   (`tgui.py check screen`, `references/screen-composition.md`); run `tgui.py check changed` and the
+   project's checks.
 
 ## Without scripts
 

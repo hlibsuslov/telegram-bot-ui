@@ -16,7 +16,9 @@ a notification preview first, often on a lock screen, and only then in the chat.
 decides whether people read it, act on it or mute the bot. This file gives one grammar for every
 such message, a library of patterns by notification type, and the procedure for reworking a
 bot's existing notifications. Keyboards and labels live in `buttons-and-styles.md`, tables and
-numbers in `data-views.md`, wording in `microcopy-and-labels.md`.
+numbers in `data-views.md`, wording in `microcopy-and-labels.md`. This grammar is the
+notification form of the screen pass every screen goes through (`screen-composition.md`: parts,
+an element per part, line breaks, `tgui.py check screen`).
 
 ## Do this, in order
 

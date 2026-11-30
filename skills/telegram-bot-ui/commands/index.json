@@ -70,6 +70,7 @@
       },
       "playbook": "commands/audit.md",
       "refs": [
+        "references/screen-composition.md",
         "references/auditing-existing-bots.md",
         "references/navigation-and-flows.md",
         "references/content-shape-detection.md",
@@ -88,7 +89,8 @@
         "findings list",
         "commands audit",
         "check welcome",
-        "patterns check"
+        "patterns check",
+        "screen parts|check|scan"
       ],
       "smoke": [
         {
@@ -177,6 +179,7 @@
       },
       "playbook": "commands/improve.md",
       "refs": [
+        "references/screen-composition.md",
         "references/visual-language.md",
         "references/examples-before-after.md",
         "references/microcopy-and-labels.md",
@@ -222,7 +225,8 @@
         "profile probe|scaffold|check",
         "data",
         "check welcome",
-        "patterns find|show|render|check"
+        "patterns find|show|render|check",
+        "screen parts|render|check|scan"
       ],
       "smoke": [
         {
@@ -240,6 +244,16 @@
             "profile",
             "probe",
             "{project}"
+          ]
+        },
+        {
+          "files": {
+            "draft.txt": "Ваш заказ:\n✔️Пицца\n✔️Кола\nНажмите кнопку ниже 👇"
+          },
+          "args": [
+            "screen",
+            "parts",
+            "{project}/draft.txt"
           ]
         }
       ]
@@ -268,6 +282,7 @@
       },
       "playbook": "commands/fix.md",
       "refs": [
+        "references/screen-composition.md",
         "references/regular-formatting.md",
         "references/security-and-escaping.md",
         "references/errors-and-fallbacks.md",
@@ -282,7 +297,8 @@
         "lookup show",
         "check payload",
         "check keyboard",
-        "check rich"
+        "check rich",
+        "check screen"
       ],
       "smoke": [
         {
@@ -334,6 +350,7 @@
       },
       "playbook": "commands/build.md",
       "refs": [
+        "references/screen-composition.md",
         "references/example-library.md",
         "references/use-case-playbooks.md",
         "references/bot-archetypes.md",
@@ -360,7 +377,8 @@
         "lookup show",
         "check payload",
         "check welcome",
-        "patterns find|show|render"
+        "patterns find|show|render",
+        "screen render|check"
       ],
       "smoke": [
         {
@@ -376,6 +394,13 @@
             "--query",
             "booking",
             "--json"
+          ]
+        },
+        {
+          "args": [
+            "screen",
+            "render",
+            "{skill}/examples/screens/offer-after.spec.json"
           ]
         }
       ]
@@ -404,6 +429,7 @@
       },
       "playbook": "commands/post.md",
       "refs": [
+        "references/screen-composition.md",
         "references/channel-post-design.md",
         "references/publishing-pipeline.md",
         "references/channels-and-broadcasting.md",
@@ -641,6 +667,7 @@
       },
       "playbook": "commands/agent-bot.md",
       "refs": [
+        "references/screen-composition.md",
         "references/agent-operated-bots.md",
         "references/agent-bot-security.md"
       ],
