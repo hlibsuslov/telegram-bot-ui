@@ -5,7 +5,7 @@ import { useState, type MouseEvent, type ReactNode } from "react";
 import { ChevronDown, ExternalLink, FileText, Image as ImageIcon, MapPin, Music, Video } from "lucide-react";
 import { type RichButton, type RichNode, richHtmlToSafe } from "@/core/rich.ts";
 import { cn } from "@/lib/utils";
-import { CustomEmoji } from "@/features/emoji/CustomEmoji";
+import { EmojiRun, type RunItem } from "@/features/emoji/CustomEmoji";
 
 interface Ctx { buttons: RichButton[]; onPress?: (actionId: string) => void; hlAction?: string; buttonSlot?: (actionId: string) => ReactNode }
 
@@ -78,9 +78,29 @@ function MediaStandIn({ kind, src, spoiler }: { kind: string; src?: string; spoi
 const HEADING = ["", "text-[20px] font-bold", "text-[18px] font-bold", "text-[16.5px] font-semibold", "text-[15px] font-semibold",
   "text-[14.5px] font-semibold", "text-[13.5px] font-semibold uppercase"];
 
+// Custom emoji next to each other render as one run (EmojiRun): joined edge to edge, as a client draws them.
 function render(nodes: RichNode[] | undefined, ctx: Ctx, key: string): ReactNode[] {
-  return (nodes ?? []).map((n, i) => {
-    const k = `${key}.${i}`;
+  const list = nodes ?? [];
+  const out: ReactNode[] = [];
+  for (let i = 0; i < list.length; i++) {
+    const n = list[i];
+    if (n.tag === "tg-emoji" && n.attrs?.["emoji-id"]) {
+      const items: RunItem[] = [];
+      let j = i;
+      for (; j < list.length && list[j].tag === "tg-emoji" && list[j].attrs?.["emoji-id"]; j++) {
+        items.push({ id: list[j].attrs?.["emoji-id"] as string, fallback: textOf(list[j].children) });
+      }
+      out.push(<EmojiRun key={`${key}.${i}`} items={items} />);
+      i = j - 1;
+      continue;
+    }
+    out.push(renderOne(n, ctx, `${key}.${i}`));
+  }
+  return out;
+}
+
+function renderOne(n: RichNode, ctx: Ctx, k: string): ReactNode {
+  {
     const a = n.attrs ?? {};
     const kids = () => render(n.children, ctx, k);
     switch (n.tag) {
@@ -96,7 +116,7 @@ function render(nodes: RichNode[] | undefined, ctx: Ctx, key: string): ReactNode
       case "pre": case "tg-math-block": return <pre key={k} className="my-1 whitespace-pre-wrap">{kids()}</pre>;
       case "tg-spoiler": return <span key={k} className="tg-spoiler" data-open="true">{kids()}</span>;
       case "tg-time": return <span key={k} title={`date-time ${a.unix ?? ""} (${a.format ?? ""})`} className="underline decoration-dotted">{kids()}</span>;
-      case "tg-emoji": return a["emoji-id"] ? <CustomEmoji key={k} id={a["emoji-id"]} fallback={textOf(n.children)} /> : <span key={k}>{kids()}</span>;
+      case "tg-emoji": return a["emoji-id"] ? <EmojiRun key={k} items={[{ id: a["emoji-id"], fallback: textOf(n.children) }]} /> : <span key={k}>{kids()}</span>;
       case "a": return <span key={k} className="tg-link" title={a.href ? `Link: ${a.href} (not followed)` : a.name ? `anchor #${a.name}` : undefined}>{kids()}</span>;
       case "tg-reference": return <span key={k} className="tg-link">{kids()}</span>;
       case "br": return <br key={k} />;
@@ -154,7 +174,7 @@ function render(nodes: RichNode[] | undefined, ctx: Ctx, key: string): ReactNode
       case "tg-button": return <TgButton key={k} node={n} ctx={ctx} k={k} inRow={false} />;
       default: return <span key={k}>{kids()}</span>;
     }
-  });
+  }
 }
 
 export function RichText({ html, buttons, onPress, hlAction, buttonSlot, className }: {

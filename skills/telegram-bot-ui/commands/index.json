@@ -213,7 +213,8 @@
         "references/project-adaptation.md",
         "references/ui-changelog.md",
         "references/case-study-btc-tracker.md",
-        "references/bot-commands.md"
+        "references/bot-commands.md",
+        "references/emoji-kits.md"
       ],
       "recipes": "01-10, 23-24, 63, 70",
       "tools": [
@@ -369,7 +370,8 @@
         "references/welcome-message.md",
         "references/message-patterns.md",
         "references/project-adaptation.md",
-        "references/bot-commands.md"
+        "references/bot-commands.md",
+        "references/emoji-kits.md"
       ],
       "recipes": "20-29, 60-64, 80-87",
       "tools": [
@@ -616,14 +618,16 @@
         "references/emoji-packs.md",
         "references/emoji-in-posts.md",
         "references/visual-language.md",
-        "references/emoji-mosaic.md"
+        "references/emoji-mosaic.md",
+        "references/emoji-kits.md"
       ],
       "recipes": "70-76",
       "tools": [
         "emoji library pick|search",
         "emoji resolve|suggest|verify|capture|apply|strip",
         "check icons",
-        "mosaic plan|make|check|message|publish"
+        "mosaic plan|make|check|message|publish",
+        "kit glyphs|fetch|compare|make|check|preview|suggest|stage|compose|publish|send|adopt"
       ],
       "smoke": [
         {

@@ -1,0 +1,65 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Уровень 7: до 8-го 660 XP",
+ "kind": "result",
+ "kit": "ui",
+ "about": "A game profile: an XP progress bar, a live heart for the streak, adaptive bars for secondary stats.",
+ "blocks": [
+  {
+   "type": "bar",
+   "style": "progress",
+   "color": "blue",
+   "value": 0.78,
+   "width": 8,
+   "label": "2 340 / 3 000 XP"
+  },
+  {
+   "type": "item",
+   "kit": "live",
+   "icon": "heart-beat",
+   "title": "Серия 12 дней",
+   "subtitle": "не прерывайте"
+  },
+  {
+   "type": "item",
+   "icon": "sparkles",
+   "plate": "black",
+   "title": "Точность",
+   "bar": {
+    "style": "value",
+    "color": "adaptive",
+    "value": 87,
+    "max": 100,
+    "width": 5
+   },
+   "subtitle": "87%"
+  },
+  {
+   "type": "item",
+   "icon": "clock",
+   "plate": "black",
+   "title": "Время в игре",
+   "bar": {
+    "style": "value",
+    "color": "adaptive",
+    "value": 31,
+    "max": 100,
+    "width": 5
+   },
+   "subtitle": "31 ч"
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "play",
+    "label": "Играть",
+    "style": "primary"
+   },
+   {
+    "id": "top",
+    "label": "Рейтинг"
+   }
+  ]
+ ]
+}

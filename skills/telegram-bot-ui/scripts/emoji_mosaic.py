@@ -17,8 +17,8 @@ the finished 100x100 tiles uploaded to the bot the user chose.
 
 `make` writes mosaic.json (schema tg-emoji-mosaic/v1, the same one the website's generator puts in its
 ZIP), tiles/ (row by row, left to right; video tiles share one frame rate, frame count and timestamps),
-canvas.png and preview.html (big emoji at an iPhone's size, rows wrapped where Telegram wraps them, and the
-gaps of text mode). Rules and sources: references/emoji-mosaic.md. Idea and seam preview after tg-emoji-mosaic
+canvas.png and preview.html (big emoji at an iPhone's size, rows wrapped where Telegram wraps them, and text
+mode as Android draws it). Rules and sources: references/emoji-mosaic.md. Idea and seam preview after tg-emoji-mosaic
 (MIT, KISA).
 """
 from __future__ import annotations
@@ -521,17 +521,21 @@ def big_emoji_layout(cols: int, rows: int, width: float) -> dict:
 def write_preview(out: str, manifest: dict) -> str:
     """preview.html: big emoji at an iPhone's size (1 pt = 1 CSS px) in a chat or channel on a light and a dark
     theme and in a group or forward on a small iPhone, with the rows wrapped where Telegram wraps them; then text
-    mode at 2x, with the gaps Web K and text mode leave (about 1 px between emoji and 5 px between rows at 22 px)."""
+    mode at 2x as Android draws it, every row overlapping the one above by a sixth of an emoji (client code; Desktop
+    overlaps about 10%, iOS 5%, the web leaves 1 px)."""
     cols, rows = manifest["grid"]["cols"], manifest["grid"]["rows"]
     tag = ("<video src='{0}' style='{1}' autoplay loop muted playsinline></video>" if manifest["format"] == "video"
            else "<img src='{0}' style='{1}' alt=''>")
 
     def placed(width: float) -> tuple[str, dict]:
         lay = big_emoji_layout(cols, rows, width)
-        side = math.ceil(lay["tile"] * 100) / 100
-        cells = "".join(tag.format(html.escape(n), f"left:{x:.2f}px;top:{y:.2f}px;width:{side}px;height:{side}px")
+        t = lay["tile"]
+        # each tile from one whole pixel to the next: at fractional positions the browser smooths the tiles' edges
+        # and a thin line shows between them that no client draws (Nov 2026)
+        cells = "".join(tag.format(html.escape(n), f"left:{round(x)}px;top:{round(y)}px;"
+                                   f"width:{round(x + t) - round(x)}px;height:{round(y + t) - round(y)}px")
                         for n, (x, y) in zip(manifest["tiles"], lay["cells"]))
-        return f"<div class='m' style='width:{lay['w']:.2f}px;height:{lay['h']:.2f}px'>{cells}</div>", lay
+        return f"<div class='m' style='width:{round(lay['w'])}px;height:{round(lay['h'])}px'>{cells}</div>", lay
 
     panels = []
     for title, width, wall in (("Chat or channel, 375 pt iPhone", NARROW["iPhone"]["chats"], "l"),
@@ -541,7 +545,7 @@ def write_preview(out: str, manifest: dict) -> str:
         state = "<span class='bad'>rows wrap</span>" if lay["wraps"] else "<span class='ok'>rows stay whole</span>"
         panels.append(f"<figure><figcaption>{title} · {state}</figcaption><div class='wall {wall}'>{body}</div></figure>")
     grid = "".join(tag.format(html.escape(n), "") for n in manifest["tiles"])
-    panels.append("<figure><figcaption>Web K, or any text in the message: gaps, at 2x</figcaption>"
+    panels.append("<figure><figcaption>Any text in the message: text mode as Android draws it, at 2x</figcaption>"
                   f"<div class='wall w'><div class='g'>{grid}</div></div></figure>")
     page = f"""<!doctype html><meta charset="utf-8"><title>Emoji mosaic preview</title>
 <style>body{{font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;margin:24px;color:#0F172A;background:#FFFFFF}}
@@ -550,14 +554,14 @@ h1{{font-size:20px;font-weight:600;margin:0 0 8px}}p{{color:#62748E;max-width:72
 figcaption{{font-size:13px;color:#62748E;margin-bottom:8px}}.ok{{color:#00A63E}}.bad{{color:#E17100}}
 .wall{{padding:16px;border-radius:16px;border:1px solid #CAD5E2}}.l{{background:#CAD5E2}}.d{{background:#0E1621;border-color:#0E1621}}
 .w{{background:#FFFFFF}}.m{{position:relative}}.m>*{{position:absolute;display:block}}
-.g{{display:grid;grid-template-columns:repeat({cols},44px);column-gap:2px;row-gap:10px}}.g>*{{width:44px;height:44px;display:block}}</style>
+.g{{display:grid;grid-template-columns:repeat({cols},44px);gap:0}}.g>*{{width:44px;height:44px;display:block;margin-bottom:-7px}}</style>
 <h1>{cols}&times;{rows} mosaic, {len(manifest['tiles'])} emoji</h1>
 <p>{html.escape(fit_text(cols, rows)[0].upper() + fit_text(cols, rows)[1:])}.</p>
 <p>A message of these emoji alone is drawn as big emoji: the tile size comes from the grid, not the reader's text
 size, and a row wider than the message wraps. Send the mosaic as a message of its own: with any text in it, Telegram
-draws the emoji as text, Android overlaps the rows by about a fifth, and Web K and text mode leave gaps that split
-text or thin lines lying on a seam. Each client starts every tile when it loads and never realigns them, so a tile
-that loads late stays a little behind. A preview, not proof: open the sent message on the phones you target.</p>
+draws the emoji at the text size and the rows overlap (Android by a sixth of an emoji, Desktop about 10%, iOS 5%) or
+stand 1 px apart (the web), which breaks text or thin lines lying on a seam. Each client starts every tile when it
+loads and never realigns them, so a tile that loads late stays a little behind. A preview, not proof: open the sent message on the phones you target.</p>
 <div class="row">{''.join(panels)}</div>
 """
     path = os.path.join(out, "preview.html")
@@ -929,6 +933,22 @@ def thumbnail_index(mosaic: Mosaic, choice: str) -> int | None:
     return index
 
 
+def set_icon(bot, name: str, emoji_id: str, log, *, pause: float = 3.0) -> bool:
+    """The set's icon in the emoji picker (setCustomEmojiStickerSetThumbnail). Right after the last emoji is added
+    Telegram sometimes refuses it (400 STICKER_THUMB_INVALID, seen Nov 2026); the same call a few seconds later goes
+    through, so it is tried twice. A set left without its icon still works: the picker shows its first emoji."""
+    for attempt in (1, 2):
+        try:
+            bot.call("setCustomEmojiStickerSetThumbnail", {"name": name, "custom_emoji_id": emoji_id})
+            return True
+        except (TelegramError, OutcomeUnknown) as err:
+            if attempt == 2:
+                log(f"{name} works, but its icon wasn't set: {err}")
+            else:
+                time.sleep(pause)
+    return False
+
+
 def publish(bot, mosaic: Mosaic, *, owner: int, title: str = DEFAULT_TITLE, send_to: int | None = None,
             send: bool = True, thumbnail: str = "center", max_emoji: int = DEFAULT_MAX_EMOJI,
             log=lambda line: print(line, file=sys.stderr, flush=True)) -> dict:
@@ -997,10 +1017,7 @@ def publish(bot, mosaic: Mosaic, *, owner: int, title: str = DEFAULT_TITLE, send
             or not all(ids):
         raise MosaicError(f"the set {name} holds {len(ids)} emoji, expected {len(tiles)}; run publish again")
     if thumb is not None:
-        try:
-            bot.call("setCustomEmojiStickerSetThumbnail", {"name": name, "custom_emoji_id": ids[thumb]})
-        except (TelegramError, OutcomeUnknown) as err:
-            log(f"the set works, but its icon wasn't set: {err}")
+        set_icon(bot, name, ids[thumb], log)
     result = {"set": name, "link": f"https://t.me/addemoji/{name}", "grid": f"{mosaic.cols}x{mosaic.rows}",
               "ids": ids, "message_id": None, "custom_emoji_sent": None, "expected": len(ids), "delivered": None}
     if send:

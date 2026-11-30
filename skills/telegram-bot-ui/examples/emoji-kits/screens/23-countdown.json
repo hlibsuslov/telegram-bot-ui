@@ -1,0 +1,36 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "До запуска",
+ "kind": "notification",
+ "kit": "digits",
+ "about": "A countdown on white cards with text-colour digits for the date below; edit the message to tick.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "До старта продаж",
+   "bold": true
+  },
+  {
+   "type": "number",
+   "plate": "white",
+   "value": "03:14:27",
+   "gap": false
+  },
+  {
+   "type": "number",
+   "plate": "none",
+   "value": "1.12",
+   "title": "в 12:00 по Москве",
+   "subtitle": "понедельник"
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "remind",
+    "label": "Напомнить",
+    "style": "primary"
+   }
+  ]
+ ]
+}

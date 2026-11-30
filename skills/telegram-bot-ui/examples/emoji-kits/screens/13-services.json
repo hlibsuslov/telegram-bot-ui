@@ -1,0 +1,49 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Состояние сервисов",
+ "kind": "status",
+ "kit": "status",
+ "about": "Status plates as the whole message: green up, amber degraded, red down; a striped bar while an incident is open.",
+ "blocks": [
+  {
+   "type": "item",
+   "icon": "check",
+   "plate": "green",
+   "title": "API",
+   "subtitle": "работает · 99,98% за месяц"
+  },
+  {
+   "type": "item",
+   "icon": "alert",
+   "plate": "amber",
+   "title": "Очередь задач",
+   "subtitle": "задержка ~2 минуты"
+  },
+  {
+   "type": "item",
+   "icon": "x",
+   "plate": "red",
+   "title": "Почта не отвечает",
+   "subtitle": "с 13:40",
+   "bar": {
+    "kit": "live",
+    "style": "stripes",
+    "color": "blue",
+    "width": 4
+   }
+  },
+  {
+   "type": "text",
+   "text": "Следим за инцидентом, напишем, когда починим.",
+   "italic": true
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "subscribe",
+    "label": "Подписаться на обновления"
+   }
+  ]
+ ]
+}

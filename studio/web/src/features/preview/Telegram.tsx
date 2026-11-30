@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { type Logical, type Media, telegramHtmlToSafe } from "@/core/render.ts";
 import { cn } from "@/lib/utils";
-import { CustomEmoji } from "@/features/emoji/CustomEmoji";
+import { CustomEmoji, EmojiRun, type RunItem } from "@/features/emoji/CustomEmoji";
 import { RichText } from "./RichText";
 
 type SafeNode = ReturnType<typeof telegramHtmlToSafe>[number];
@@ -22,9 +22,28 @@ function Spoiler({ children }: { children: ReactNode }) {
   );
 }
 
+// Custom emoji next to each other render as one run (EmojiRun): joined edge to edge, as a client draws them.
 function renderNodes(nodes: SafeNode[] | undefined, key = "n"): ReactNode[] {
-  return (nodes ?? []).map((n, i) => {
-    const k = `${key}.${i}`;
+  const list = nodes ?? [];
+  const out: ReactNode[] = [];
+  for (let i = 0; i < list.length; i++) {
+    if (list[i].tag === "tg-emoji" && list[i].emojiId) {
+      const items: RunItem[] = [];
+      let j = i;
+      for (; j < list.length && list[j].tag === "tg-emoji" && list[j].emojiId; j++) {
+        items.push({ id: list[j].emojiId as string, fallback: (list[j].children ?? []).map((c) => c.text ?? "").join("") });
+      }
+      out.push(<EmojiRun key={`${key}.${i}`} items={items} />);
+      i = j - 1;
+      continue;
+    }
+    out.push(renderNode(list[i], `${key}.${i}`));
+  }
+  return out;
+}
+
+function renderNode(n: SafeNode, k: string): ReactNode {
+  {
     const kids = renderNodes(n.children, k);
     switch (n.tag) {
       case "#text": return <span key={k}>{n.text}</span>;
@@ -37,12 +56,12 @@ function renderNodes(nodes: SafeNode[] | undefined, key = "n"): ReactNode[] {
       case "blockquote": return <blockquote key={k}>{kids}</blockquote>;
       case "tg-spoiler": return <Spoiler key={k}>{kids}</Spoiler>;
       case "tg-emoji": return n.emojiId
-        ? <CustomEmoji key={k} id={n.emojiId} fallback={(n.children ?? []).map((c) => c.text ?? "").join("")} />
+        ? <EmojiRun key={k} items={[{ id: n.emojiId, fallback: (n.children ?? []).map((c) => c.text ?? "").join("") }]} />
         : <span key={k} className="relative" title="Custom emoji without a valid emoji-id: users see this emoji">{kids}<span className="absolute -top-0.5 -right-1 size-1.5 rounded-full bg-violet-500" aria-hidden /></span>;
       case "a": return <span key={k} className="tg-link" title={n.href ? `Link: ${n.href} (not followed in the preview)` : undefined}>{kids}</span>;
       default: return <span key={k}>{kids}</span>;
     }
-  });
+  }
 }
 
 export function MessageText({ text, format, className }: { text: string; format: string; className?: string }) {

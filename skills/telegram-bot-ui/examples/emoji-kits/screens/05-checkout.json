@@ -1,0 +1,53 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Оплата подписки",
+ "kind": "confirmation",
+ "kit": "money",
+ "about": "Payment methods by their marks, the total and one primary action with its price.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "Pro на месяц: 990 ₽",
+   "bold": true
+  },
+  {
+   "type": "item",
+   "icon": "mastercard",
+   "title": "Карта •• 4242",
+   "subtitle": "основная"
+  },
+  {
+   "type": "item",
+   "icon": "applepay",
+   "title": "Apple Pay",
+   "subtitle": "в одно касание"
+  },
+  {
+   "type": "item",
+   "icon": "googlepay",
+   "title": "Google Pay",
+   "subtitle": "в одно касание"
+  },
+  {
+   "type": "item",
+   "icon": "paypal",
+   "title": "PayPal",
+   "subtitle": "списание в долларах"
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "pay",
+    "label": "Оплатить 990 ₽",
+    "style": "success"
+   }
+  ],
+  [
+   {
+    "id": "other",
+    "label": "Другой способ"
+   }
+  ]
+ ]
+}

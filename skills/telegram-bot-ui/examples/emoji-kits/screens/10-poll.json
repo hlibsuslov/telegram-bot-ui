@@ -1,0 +1,65 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Итоги опроса",
+ "kind": "result",
+ "kit": "ui",
+ "about": "Results as value bars that share one scale, the winner first and bold.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "Какой экран делать дальше? 1 240 голосов",
+   "bold": true
+  },
+  {
+   "type": "item",
+   "icon": "chart-bar",
+   "plate": "black",
+   "title": "Дашборд продаж",
+   "bold": true,
+   "bar": {
+    "style": "value",
+    "color": "blue",
+    "value": 46,
+    "max": 46,
+    "width": 6
+   },
+   "subtitle": "46%"
+  },
+  {
+   "type": "item",
+   "icon": "chat",
+   "plate": "white",
+   "title": "Чат с поддержкой",
+   "bar": {
+    "style": "value",
+    "color": "adaptive",
+    "value": 31,
+    "max": 46,
+    "width": 6
+   },
+   "subtitle": "31%"
+  },
+  {
+   "type": "item",
+   "icon": "cart",
+   "plate": "white",
+   "title": "Корзина",
+   "bar": {
+    "style": "value",
+    "color": "adaptive",
+    "value": 23,
+    "max": 46,
+    "width": 6
+   },
+   "subtitle": "23%"
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "share",
+    "label": "Поделиться итогами"
+   }
+  ]
+ ]
+}

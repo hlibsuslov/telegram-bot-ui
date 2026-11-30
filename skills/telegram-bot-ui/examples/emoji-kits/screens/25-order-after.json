@@ -1,0 +1,99 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "После: черновик kit suggest",
+ "kit": "charts",
+ "about": "Drafted by `kit suggest` from 24-order-before without hand edits: status plates, a ring for the share, big digits for the total, stars, switches and a 2x2 icon; every fact kept as its label.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "Заказ №4821",
+   "bold": true,
+   "gap": true
+  },
+  {
+   "type": "item",
+   "kit": "status",
+   "icon": "check",
+   "plate": "green",
+   "title": "Оплачен",
+   "subtitle": "сегодня, 09:12",
+   "gap": true
+  },
+  {
+   "type": "item",
+   "kit": "status",
+   "icon": "clock",
+   "plate": "amber",
+   "title": "В пути",
+   "subtitle": "курьер к 18:00",
+   "gap": true
+  },
+  {
+   "type": "bar",
+   "kit": "charts",
+   "style": "ring",
+   "color": "blue",
+   "value": 0.62,
+   "label": "Доставлено 62% пути",
+   "gap": true
+  },
+  {
+   "type": "number",
+   "kit": "digits",
+   "plate": "black",
+   "value": "4 990",
+   "title": "₽",
+   "subtitle": "Итого",
+   "gap": true
+  },
+  {
+   "type": "text",
+   "text": "Рейтинг магазина",
+   "gap": false
+  },
+  {
+   "type": "bar",
+   "kit": "controls",
+   "style": "stars",
+   "color": "amber",
+   "value": 4.7,
+   "label": "4,7",
+   "gap": false
+  },
+  {
+   "type": "toggles",
+   "kit": "controls",
+   "color": "blue",
+   "items": [
+    {
+     "text": "Уведомления о доставке",
+     "on": true
+    },
+    {
+     "text": "Звонок курьера",
+     "on": false
+    }
+   ],
+   "gap": true
+  },
+  {
+   "type": "item",
+   "kit": "ui",
+   "icon": "box",
+   "plate": "black",
+   "title": "Посылка",
+   "subtitle": "передана в доставку",
+   "gap": true
+  }
+ ],
+ "kind": "status",
+ "buttons": [
+  [
+   {
+    "id": "track",
+    "label": "Отследить",
+    "url": "https://example.com/track/4821"
+   }
+  ]
+ ]
+}
