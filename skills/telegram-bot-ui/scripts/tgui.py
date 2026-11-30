@@ -67,6 +67,7 @@ PASS = {
     "post": ["tg_post.py"],
     "emoji": ["emoji_packs.py"],
     "mosaic": ["emoji_mosaic.py"],
+    "kit": ["emoji_kit.py"],
     "commands": ["bot_commands.py"],
     "mcp": ["bot_ui_mcp.py"],
     "data": ["data_view.py"],

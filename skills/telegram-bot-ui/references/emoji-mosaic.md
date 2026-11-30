@@ -1,6 +1,6 @@
 ---
 summary: "A video, GIF or picture cut into a premium emoji pack laid out as a mosaic: limits, tiles in step, how phones lay out rows, grid sizes, crop, what needs a token, the tool and the website."
-verified: "2026-11-27"
+verified: "2026-11-30"
 bot_api: "10.5"
 ---
 
@@ -108,11 +108,12 @@ line and the picture falls apart.
   Android phone at 360 dp: iPhone chats and channels 327 pt, groups 289, forwards 282; Android chats and
   channels 266 dp (a channel or bot post's share button takes 14), groups 228, forwards 234.
 
-**Any text in the message turns it into text mode** (**Client code**): the emoji are drawn at the reader's text
-size, Android overlaps the rows by about 20%, and the other clients leave a gap between emoji and between rows.
-Web K leaves that gap even in a message of emoji only. The gap is about 1 px between emoji and 5 px between rows
-at 22 px, so text or thin lines lying on a seam look broken there. Send the mosaic as a message of its own, with
-the words in another message.
+**Any text in the message turns it into text mode** (**Client code**, Nov 2026): each emoji is drawn at the
+reader's text size, centred on its line and taller than the line, so the rows overlap: Telegram Desktop by about
+10% of an emoji, Android by a sixth, iOS by about 5%. Web A and Web K leave about 1 px between rows at 16 px.
+Emoji on one line touch (Android overlaps them by 1 px). A picture loses or repeats a strip at every row line,
+so text or thin lines lying on a seam look broken there. Send the mosaic as a message of its own, with the words
+in another message. Measurements and sources: `references/emoji-kits.md`, which cuts icon tiles for this.
 
 ## What needs a token or a login
 
@@ -196,8 +197,8 @@ channel post can use a "chats" grid. A simple wide logo often looks best at 4x2 
    rate. One still over 64 KB after that is reported by `check` (`VIDEO_TOO_BIG`): shorten the clip, lower
    `--fps` or use `--still`.
 4. Open `preview.html` and look: the mosaic as big emoji at an iPhone's size in a chat, on a dark theme and in a
-   group or forward on a small iPhone (rows wrapped as Telegram wraps them), and with the gaps of Web K and text
-   mode: seams, faces or text on a row line, the loop point. Adjust and redo.
+   group or forward on a small iPhone (rows wrapped as Telegram wraps them), and in text mode as Android draws
+   it: seams, faces or text on a row line, the loop point. Adjust and redo.
 5. `tgui.py mosaic publish mosaic/ --owner <id> --dry-run --bot-username <bot>` shows the set name and the calls.
 6. Live, after the user's go. The default title is "Mosaic image via @hlixli"; tell the user and pass `--title`
    for their own. POSIX shells: `TELEGRAM_LIVE=1 TELEGRAM_BOT_TOKEN=… tgui.py mosaic publish mosaic/ --owner <id>
@@ -236,7 +237,7 @@ approval.
 | Tiles drift apart over a few loops | tiles with different frame counts or frame rates (one re-encoded at a lower rate) | `check` names them; `make` again so every tile has the same frames |
 | A few tiles start late and stay behind | they loaded or decoded later: alpha tiles, a slow network | no rounded corners; resend; it can differ from one phone to another |
 | The picture shifts sideways | rows wrapped: a row is wider than the message | a grid `plan` marks everywhere (groups, forwards) or chats (chats, channels); a taller grid shrinks iOS tiles |
-| Rows overlap (Android) or show gaps | text in the same message: text mode | send the mosaic as a message of its own |
-| A seam cuts a face or a word | it lies on a row line (Web K, text mode) | move the crop or change the row count |
+| Rows overlap (Desktop, Android, iOS) or stand apart (web) | text in the same message: text mode | send the mosaic as a message of its own |
+| A seam cuts a face or a word | it lies on a row line (text mode) | move the crop or change the row count |
 | A second, half-filled set | the tiles changed between runs, so the name changed | keep `mosaic/` and rerun `publish`; `delete` the orphan |
 | Exit code 5 | the answer was lost; Telegram may have done the work | run the same command again |

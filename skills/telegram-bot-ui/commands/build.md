@@ -22,6 +22,8 @@ booking, support, onboarding, learning, community, inline mode, a business accou
   `onboarding-and-first-run.md`; unknown project `project-adaptation.md`.
 - A logo, clip or GIF for the welcome, about or launch screen: offer an emoji mosaic once
   (`emoji-mosaic.md`, `emoji` playbook "Mosaic").
+- Status cards, dashboards, checklists, settings, ratings and big figures on an eligible bot: premium kit
+  parts (`emoji-kits.md`, "Use cases"); several screens to choose from go to the Studio with `kit stage`.
 - Every new bot: the first message after `/start`, `welcome-message.md` (the brief, one message
   per entry, `tgui.py check welcome`); every notification it sends, one pattern per type from
   `message-patterns.md`, following its "Do this, in order" steps (pattern id and reason per type,

@@ -1,0 +1,62 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Вопрос дня (текстовый цвет)",
+ "kind": "form",
+ "kit": "controls",
+ "about": "Text-coloured radio buttons and stars: one look on light and dark themes, a calm quiz card.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "Что быстрее доставит сообщение тысяче подписчиков?",
+   "bold": true
+  },
+  {
+   "type": "checklist",
+   "style": "radios",
+   "color": "adaptive",
+   "gap": false,
+   "items": [
+    {
+     "text": "Рассылка по одному"
+    },
+    {
+     "text": "Пост в канале",
+     "on": true
+    },
+    {
+     "text": "Отправка в группу"
+    }
+   ]
+  },
+  {
+   "type": "bar",
+   "style": "stars",
+   "color": "adaptive",
+   "value": 3,
+   "label": "сложность"
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "a1",
+    "label": "1"
+   },
+   {
+    "id": "a2",
+    "label": "2"
+   },
+   {
+    "id": "a3",
+    "label": "3"
+   }
+  ],
+  [
+   {
+    "id": "answer",
+    "label": "Ответить",
+    "style": "primary"
+   }
+  ]
+ ]
+}

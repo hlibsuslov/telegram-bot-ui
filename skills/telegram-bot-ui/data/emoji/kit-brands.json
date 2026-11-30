@@ -1,0 +1,826 @@
+{
+ "_about": "Brand logo collections for emoji kits (scripts/emoji_kit.py make --collection). Logos come from Simple Icons (CC0 for the drawings; each mark stays its owner's trademark) and are fetched on demand with `emoji_kit.py fetch simple-icons`; nothing of them is bundled here. `brands` keeps each slug's title and official colour as Simple Icons lists it, with the owner's guidelines link when Simple Icons has one. Brands whose owners asked Simple Icons to remove their marks (OpenAI, Slack, LinkedIn, Microsoft, Amazon and others, Nov 2026) are not in the package and are not offered. Checked against simple-icons 16.39.0 on 2026-11-30.",
+ "version": 1,
+ "collections": {
+  "ai": {
+   "title": "AI and models",
+   "emoji": "🤖",
+   "brands": [
+    "anthropic",
+    "claude",
+    "googlegemini",
+    "mistralai",
+    "huggingface",
+    "perplexity",
+    "meta",
+    "ollama",
+    "deepseek",
+    "githubcopilot",
+    "cursor",
+    "nvidia",
+    "langchain",
+    "replicate",
+    "poe",
+    "x"
+   ]
+  },
+  "dev": {
+   "title": "Developer tools",
+   "emoji": "💻",
+   "brands": [
+    "github",
+    "gitlab",
+    "git",
+    "docker",
+    "kubernetes",
+    "vercel",
+    "netlify",
+    "cloudflare",
+    "python",
+    "javascript",
+    "typescript",
+    "nodedotjs",
+    "react",
+    "nextdotjs",
+    "rust",
+    "go",
+    "postgresql",
+    "redis",
+    "supabase",
+    "firebase"
+   ]
+  },
+  "social": {
+   "title": "Messengers and social",
+   "emoji": "💬",
+   "brands": [
+    "telegram",
+    "whatsapp",
+    "discord",
+    "signal",
+    "instagram",
+    "youtube",
+    "tiktok",
+    "reddit",
+    "facebook",
+    "threads",
+    "vk",
+    "twitch",
+    "pinterest",
+    "snapchat",
+    "mastodon",
+    "bluesky",
+    "wechat",
+    "viber",
+    "line",
+    "messenger"
+   ]
+  },
+  "pay": {
+   "title": "Payments",
+   "emoji": "💳",
+   "brands": [
+    "visa",
+    "mastercard",
+    "paypal",
+    "stripe",
+    "applepay",
+    "googlepay",
+    "revolut",
+    "wise",
+    "klarna",
+    "alipay",
+    "americanexpress",
+    "monzo",
+    "n26",
+    "qiwi"
+   ]
+  },
+  "crypto": {
+   "title": "Crypto",
+   "emoji": "🪙",
+   "brands": [
+    "bitcoin",
+    "ethereum",
+    "ton",
+    "tether",
+    "solana",
+    "binance",
+    "coinbase",
+    "polygon",
+    "dogecoin",
+    "litecoin",
+    "xrp",
+    "cardano",
+    "bnbchain",
+    "ripple"
+   ]
+  },
+  "work": {
+   "title": "Work and productivity",
+   "emoji": "🗂️",
+   "brands": [
+    "notion",
+    "figma",
+    "trello",
+    "jira",
+    "confluence",
+    "asana",
+    "linear",
+    "miro",
+    "googledrive",
+    "googledocs",
+    "googlesheets",
+    "dropbox",
+    "zoom",
+    "googlemeet",
+    "gmail",
+    "obsidian",
+    "clickup",
+    "airtable",
+    "todoist",
+    "calendly"
+   ]
+  },
+  "platforms": {
+   "title": "Platforms and browsers",
+   "emoji": "📱",
+   "brands": [
+    "apple",
+    "android",
+    "linux",
+    "ios",
+    "macos",
+    "ubuntu",
+    "googlechrome",
+    "firefox",
+    "safari",
+    "opera",
+    "brave"
+   ]
+  },
+  "media": {
+   "title": "Music, video, games",
+   "emoji": "🎵",
+   "brands": [
+    "spotify",
+    "netflix",
+    "applemusic",
+    "youtubemusic",
+    "soundcloud",
+    "steam",
+    "playstation",
+    "epicgames",
+    "hbo",
+    "kinopoisk"
+   ]
+  },
+  "shop": {
+   "title": "Shopping and travel",
+   "emoji": "🛍️",
+   "brands": [
+    "shopify",
+    "ebay",
+    "aliexpress",
+    "etsy",
+    "uber",
+    "ubereats",
+    "airbnb",
+    "bookingdotcom",
+    "ikea",
+    "mcdonalds",
+    "starbucks"
+   ]
+  }
+ },
+ "brands": {
+  "anthropic": {
+   "title": "Anthropic",
+   "hex": "191919"
+  },
+  "claude": {
+   "title": "Claude",
+   "hex": "D97757"
+  },
+  "googlegemini": {
+   "title": "Google Gemini",
+   "hex": "8E75B2"
+  },
+  "mistralai": {
+   "title": "Mistral AI",
+   "hex": "FA520F"
+  },
+  "huggingface": {
+   "title": "Hugging Face",
+   "hex": "FFD21E",
+   "guidelines": "https://huggingface.co/brand"
+  },
+  "perplexity": {
+   "title": "Perplexity",
+   "hex": "1FB8CD"
+  },
+  "meta": {
+   "title": "Meta",
+   "hex": "0467DF",
+   "guidelines": "https://www.facebook.com/brand/resources/meta/company-brand"
+  },
+  "ollama": {
+   "title": "Ollama",
+   "hex": "000000"
+  },
+  "deepseek": {
+   "title": "DeepSeek",
+   "hex": "5786FE"
+  },
+  "githubcopilot": {
+   "title": "GitHub Copilot",
+   "hex": "000000",
+   "license": {
+    "type": "MIT"
+   }
+  },
+  "cursor": {
+   "title": "Cursor",
+   "hex": "000000"
+  },
+  "nvidia": {
+   "title": "NVIDIA",
+   "hex": "76B900"
+  },
+  "langchain": {
+   "title": "LangChain",
+   "hex": "7FC8FF"
+  },
+  "replicate": {
+   "title": "Replicate",
+   "hex": "000000"
+  },
+  "poe": {
+   "title": "Poe",
+   "hex": "5D5CDE"
+  },
+  "x": {
+   "title": "X",
+   "hex": "000000",
+   "guidelines": "https://about.x.com/en/who-we-are/brand-toolkit"
+  },
+  "github": {
+   "title": "GitHub",
+   "hex": "181717",
+   "guidelines": "https://github.com/logos"
+  },
+  "gitlab": {
+   "title": "GitLab",
+   "hex": "FC6D26",
+   "guidelines": "https://about.gitlab.com/handbook/marketing/corporate-marketing/brand-activation/trademark-guidelines/"
+  },
+  "git": {
+   "title": "Git",
+   "hex": "F03C2E",
+   "license": {
+    "type": "CC-BY-3.0"
+   }
+  },
+  "docker": {
+   "title": "Docker",
+   "hex": "6172FF",
+   "guidelines": "https://www.docker.com/company/newsroom/media-resources/"
+  },
+  "kubernetes": {
+   "title": "Kubernetes",
+   "hex": "326CE5"
+  },
+  "vercel": {
+   "title": "Vercel",
+   "hex": "000000",
+   "guidelines": "https://vercel.com/geist/brands"
+  },
+  "netlify": {
+   "title": "Netlify",
+   "hex": "000000",
+   "guidelines": "https://www.netlify.com/about/#brand-assets"
+  },
+  "cloudflare": {
+   "title": "Cloudflare",
+   "hex": "F38020",
+   "guidelines": "https://www.cloudflare.com/trademark/"
+  },
+  "python": {
+   "title": "Python",
+   "hex": "3776AB",
+   "guidelines": "https://www.python.org/community/logos/"
+  },
+  "javascript": {
+   "title": "JavaScript",
+   "hex": "F7DF1E",
+   "license": {
+    "type": "MIT"
+   }
+  },
+  "typescript": {
+   "title": "TypeScript",
+   "hex": "3178C6",
+   "guidelines": "https://www.typescriptlang.org/branding"
+  },
+  "nodedotjs": {
+   "title": "Node.js",
+   "hex": "5FA04E",
+   "guidelines": "https://nodejs.org/en/about/branding"
+  },
+  "react": {
+   "title": "React",
+   "hex": "61DAFB"
+  },
+  "nextdotjs": {
+   "title": "Next.js",
+   "hex": "000000",
+   "guidelines": "https://vercel.com/design/brands#next-js"
+  },
+  "rust": {
+   "title": "Rust",
+   "hex": "000000",
+   "guidelines": "https://www.rust-lang.org/policies/media-guide",
+   "license": {
+    "type": "CC-BY-SA-4.0"
+   }
+  },
+  "go": {
+   "title": "Go",
+   "hex": "00ADD8",
+   "guidelines": "https://blog.golang.org/go-brand"
+  },
+  "postgresql": {
+   "title": "PostgreSQL",
+   "hex": "4169E1",
+   "guidelines": "https://www.postgresql.org/about/policies/trademarks/"
+  },
+  "redis": {
+   "title": "Redis",
+   "hex": "FF4438",
+   "guidelines": "https://redis.io/brand-guidelines"
+  },
+  "supabase": {
+   "title": "Supabase",
+   "hex": "3FCF8E"
+  },
+  "firebase": {
+   "title": "Firebase",
+   "hex": "DD2C00",
+   "guidelines": "https://firebase.google.com/brand-guidelines"
+  },
+  "telegram": {
+   "title": "Telegram",
+   "hex": "26A5E4"
+  },
+  "whatsapp": {
+   "title": "WhatsApp",
+   "hex": "25D366",
+   "guidelines": "https://about.meta.com/brand/resources/whatsapp/whatsapp-brand"
+  },
+  "discord": {
+   "title": "Discord",
+   "hex": "5865F2",
+   "guidelines": "https://discord.com/branding"
+  },
+  "signal": {
+   "title": "Signal",
+   "hex": "3B45FD",
+   "guidelines": "https://signal.org/brand"
+  },
+  "instagram": {
+   "title": "Instagram",
+   "hex": "FF0069",
+   "guidelines": "https://about.meta.com/brand/resources/instagram"
+  },
+  "youtube": {
+   "title": "YouTube",
+   "hex": "FF0000",
+   "guidelines": "https://www.youtube.com/howyoutubeworks/resources/brand-resources/#logos-icons-and-colors"
+  },
+  "tiktok": {
+   "title": "TikTok",
+   "hex": "000000"
+  },
+  "reddit": {
+   "title": "Reddit",
+   "hex": "FF4500",
+   "guidelines": "https://www.redditinc.com/brand"
+  },
+  "facebook": {
+   "title": "Facebook",
+   "hex": "0866FF",
+   "guidelines": "https://about.meta.com/brand/resources/facebook/logo"
+  },
+  "threads": {
+   "title": "Threads",
+   "hex": "000000",
+   "guidelines": "https://www.meta.com/brand/resources/instagram/threads"
+  },
+  "vk": {
+   "title": "VK",
+   "hex": "0077FF",
+   "guidelines": "https://vk.com/brand"
+  },
+  "twitch": {
+   "title": "Twitch",
+   "hex": "9146FF",
+   "guidelines": "https://brand.twitch.tv"
+  },
+  "pinterest": {
+   "title": "Pinterest",
+   "hex": "BD081C",
+   "guidelines": "https://business.pinterest.com/en/brand-guidelines"
+  },
+  "snapchat": {
+   "title": "Snapchat",
+   "hex": "FFFC00",
+   "guidelines": "https://www.snapchat.com/brand-guidelines"
+  },
+  "mastodon": {
+   "title": "Mastodon",
+   "hex": "6364FF",
+   "guidelines": "https://joinmastodon.org/branding"
+  },
+  "bluesky": {
+   "title": "Bluesky",
+   "hex": "1185FE",
+   "guidelines": "https://bsky.social/about/blog/press-faq"
+  },
+  "wechat": {
+   "title": "WeChat",
+   "hex": "07C160",
+   "guidelines": "https://wechat.design/brand/main-brand"
+  },
+  "viber": {
+   "title": "Viber",
+   "hex": "7360F2",
+   "guidelines": "https://www.viber.com/brand-center"
+  },
+  "line": {
+   "title": "LINE",
+   "hex": "00C300",
+   "guidelines": "https://line.me/en/logo"
+  },
+  "messenger": {
+   "title": "Messenger",
+   "hex": "0866FF",
+   "guidelines": "https://about.meta.com/brand/resources/facebook/messenger-icon"
+  },
+  "visa": {
+   "title": "Visa",
+   "hex": "1A1F71"
+  },
+  "mastercard": {
+   "title": "MasterCard",
+   "hex": "EB001B",
+   "guidelines": "https://www.mastercard.com/brandcenter/us/en/brand-requirements/mastercard.html"
+  },
+  "paypal": {
+   "title": "PayPal",
+   "hex": "002991",
+   "guidelines": "https://newsroom.paypal-corp.com/media-resources"
+  },
+  "stripe": {
+   "title": "Stripe",
+   "hex": "635BFF"
+  },
+  "applepay": {
+   "title": "Apple Pay",
+   "hex": "000000"
+  },
+  "googlepay": {
+   "title": "Google Pay",
+   "hex": "4285F4"
+  },
+  "revolut": {
+   "title": "Revolut",
+   "hex": "191C1F"
+  },
+  "wise": {
+   "title": "Wise",
+   "hex": "9FE870",
+   "guidelines": "https://wise.design/foundations/logo"
+  },
+  "klarna": {
+   "title": "Klarna",
+   "hex": "FFB3C7"
+  },
+  "alipay": {
+   "title": "Alipay",
+   "hex": "1677FF",
+   "guidelines": "https://global.alipay.com/docs/ac/website_hk/design"
+  },
+  "americanexpress": {
+   "title": "American Express",
+   "hex": "2E77BC"
+  },
+  "monzo": {
+   "title": "Monzo",
+   "hex": "14233C"
+  },
+  "n26": {
+   "title": "N26",
+   "hex": "48AC98"
+  },
+  "qiwi": {
+   "title": "QIWI",
+   "hex": "FF8C00"
+  },
+  "bitcoin": {
+   "title": "Bitcoin",
+   "hex": "F7931A"
+  },
+  "ethereum": {
+   "title": "Ethereum",
+   "hex": "3C3C3D"
+  },
+  "ton": {
+   "title": "TON",
+   "hex": "0098EA",
+   "guidelines": "https://ton.org/en/brand-assets"
+  },
+  "tether": {
+   "title": "Tether",
+   "hex": "50AF95",
+   "guidelines": "https://tether.to/branding/"
+  },
+  "solana": {
+   "title": "Solana",
+   "hex": "9945FF",
+   "guidelines": "https://solana.com/branding"
+  },
+  "binance": {
+   "title": "Binance",
+   "hex": "F0B90B"
+  },
+  "coinbase": {
+   "title": "Coinbase",
+   "hex": "0052FF"
+  },
+  "polygon": {
+   "title": "Polygon",
+   "hex": "7B3FE4",
+   "guidelines": "https://polygon.technology/brandguidelines"
+  },
+  "dogecoin": {
+   "title": "Dogecoin",
+   "hex": "C2A633"
+  },
+  "litecoin": {
+   "title": "Litecoin",
+   "hex": "A6A9AA",
+   "guidelines": "https://litecoin-foundation.org/litecoin-branding-guidelines/"
+  },
+  "xrp": {
+   "title": "XRP",
+   "hex": "25A768"
+  },
+  "cardano": {
+   "title": "Cardano",
+   "hex": "0133AD"
+  },
+  "bnbchain": {
+   "title": "BNB Chain",
+   "hex": "F0B90B"
+  },
+  "ripple": {
+   "title": "Ripple",
+   "hex": "0085C0",
+   "guidelines": "https://brand.ripple.com/document/44#/foundations/logo"
+  },
+  "notion": {
+   "title": "Notion",
+   "hex": "000000"
+  },
+  "figma": {
+   "title": "Figma",
+   "hex": "F24E1E",
+   "guidelines": "https://www.figma.com/using-the-figma-brand/"
+  },
+  "trello": {
+   "title": "Trello",
+   "hex": "0052CC",
+   "guidelines": "https://atlassian.design/foundations/logos"
+  },
+  "jira": {
+   "title": "Jira",
+   "hex": "0052CC",
+   "guidelines": "https://atlassian.design/foundations/logos/"
+  },
+  "confluence": {
+   "title": "Confluence",
+   "hex": "172B4D"
+  },
+  "asana": {
+   "title": "Asana",
+   "hex": "F06A6A",
+   "guidelines": "https://asana.com/brand"
+  },
+  "linear": {
+   "title": "Linear",
+   "hex": "5E6AD2"
+  },
+  "miro": {
+   "title": "Miro",
+   "hex": "050038"
+  },
+  "googledrive": {
+   "title": "Google Drive",
+   "hex": "4285F4"
+  },
+  "googledocs": {
+   "title": "Google Docs",
+   "hex": "4285F4"
+  },
+  "googlesheets": {
+   "title": "Google Sheets",
+   "hex": "34A853"
+  },
+  "dropbox": {
+   "title": "Dropbox",
+   "hex": "0061FF"
+  },
+  "zoom": {
+   "title": "Zoom",
+   "hex": "0B5CFF",
+   "guidelines": "https://brand.zoom.us/usage-legal/"
+  },
+  "googlemeet": {
+   "title": "Google Meet",
+   "hex": "00897B"
+  },
+  "gmail": {
+   "title": "Gmail",
+   "hex": "EA4335"
+  },
+  "obsidian": {
+   "title": "Obsidian",
+   "hex": "7C3AED",
+   "guidelines": "https://obsidian.md/brand"
+  },
+  "clickup": {
+   "title": "ClickUp",
+   "hex": "7B68EE"
+  },
+  "airtable": {
+   "title": "Airtable",
+   "hex": "18BFFF"
+  },
+  "todoist": {
+   "title": "Todoist",
+   "hex": "E44332"
+  },
+  "calendly": {
+   "title": "Calendly",
+   "hex": "006BFF",
+   "guidelines": "https://calendly.com/newsroom"
+  },
+  "apple": {
+   "title": "Apple",
+   "hex": "000000"
+  },
+  "android": {
+   "title": "Android",
+   "hex": "3DDC84",
+   "guidelines": "https://developer.android.com/distribute/marketing-tools/brand-guidelines#brand-android",
+   "license": {
+    "type": "CC-BY-3.0"
+   }
+  },
+  "linux": {
+   "title": "Linux",
+   "hex": "FCC624"
+  },
+  "ios": {
+   "title": "iOS",
+   "hex": "000000"
+  },
+  "macos": {
+   "title": "macOS",
+   "hex": "000000"
+  },
+  "ubuntu": {
+   "title": "Ubuntu",
+   "hex": "E95420",
+   "guidelines": "https://design.ubuntu.com/brand"
+  },
+  "googlechrome": {
+   "title": "Google Chrome",
+   "hex": "4285F4",
+   "guidelines": "https://partnermarketinghub.withgoogle.com/brands/chrome"
+  },
+  "firefox": {
+   "title": "Firefox",
+   "hex": "FF7139",
+   "guidelines": "https://mozilla.design/firefox/logos-usage/"
+  },
+  "safari": {
+   "title": "Safari",
+   "hex": "006CFF"
+  },
+  "opera": {
+   "title": "Opera",
+   "hex": "FF1B2D",
+   "guidelines": "https://brand.opera.com"
+  },
+  "brave": {
+   "title": "Brave",
+   "hex": "FB542B",
+   "guidelines": "https://brave.com/brave-branding-assets"
+  },
+  "spotify": {
+   "title": "Spotify",
+   "hex": "1ED760",
+   "guidelines": "https://developer.spotify.com/documentation/general/design-and-branding/#using-our-logo"
+  },
+  "netflix": {
+   "title": "Netflix",
+   "hex": "E50914",
+   "guidelines": "https://brand.netflix.com/en/assets/logos"
+  },
+  "applemusic": {
+   "title": "Apple Music",
+   "hex": "FA243C"
+  },
+  "youtubemusic": {
+   "title": "YouTube Music",
+   "hex": "FF0000"
+  },
+  "soundcloud": {
+   "title": "SoundCloud",
+   "hex": "FF5500"
+  },
+  "steam": {
+   "title": "Steam",
+   "hex": "000000",
+   "guidelines": "https://partner.steamgames.com/doc/marketing/branding"
+  },
+  "playstation": {
+   "title": "PlayStation",
+   "hex": "0070D1"
+  },
+  "epicgames": {
+   "title": "Epic Games",
+   "hex": "313131",
+   "guidelines": "https://dev.epicgames.com/docs/services/en-US/EpicAccountServices/DesignGuidelines/index.html#epicgamesbrandguidelines"
+  },
+  "hbo": {
+   "title": "HBO",
+   "hex": "000000"
+  },
+  "kinopoisk": {
+   "title": "Kinopoisk",
+   "hex": "FF5500",
+   "guidelines": "https://www.kinopoisk.ru/special/branding"
+  },
+  "shopify": {
+   "title": "Shopify",
+   "hex": "7AB55C",
+   "guidelines": "https://www.shopify.com/brand-assets"
+  },
+  "ebay": {
+   "title": "eBay",
+   "hex": "E53238"
+  },
+  "aliexpress": {
+   "title": "AliExpress",
+   "hex": "FF4747"
+  },
+  "etsy": {
+   "title": "Etsy",
+   "hex": "F16521"
+  },
+  "uber": {
+   "title": "Uber",
+   "hex": "000000",
+   "guidelines": "https://assets.uber.com/d/k4nuxdZ8MC7E/user-guide#/user-guide/terms-of-use"
+  },
+  "ubereats": {
+   "title": "Uber Eats",
+   "hex": "06C167",
+   "guidelines": "https://assets.uber.com/d/k4nuxdZ8MC7E/user-guide#/user-guide/terms-of-use"
+  },
+  "airbnb": {
+   "title": "Airbnb",
+   "hex": "FF5A5F"
+  },
+  "bookingdotcom": {
+   "title": "Booking.com",
+   "hex": "003A9A",
+   "guidelines": "https://www.bookingholdings.com/media-room"
+  },
+  "ikea": {
+   "title": "IKEA",
+   "hex": "0058A3"
+  },
+  "mcdonalds": {
+   "title": "McDonald's",
+   "hex": "FBC817"
+  },
+  "starbucks": {
+   "title": "Starbucks",
+   "hex": "006241",
+   "guidelines": "https://creative.starbucks.com"
+  }
+ }
+}

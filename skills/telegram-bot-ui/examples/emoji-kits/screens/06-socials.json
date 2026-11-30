@@ -1,0 +1,79 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Мы в соцсетях",
+ "kind": "menu",
+ "kit": "money",
+ "about": "Where a community lives, with relative audience bars; every row is also a url button below.",
+ "blocks": [
+  {
+   "type": "item",
+   "icon": "telegram",
+   "title": "Канал",
+   "bar": {
+    "kit": "ui",
+    "style": "value",
+    "color": "blue",
+    "value": 48,
+    "max": 48,
+    "width": 6
+   },
+   "subtitle": "48 тыс."
+  },
+  {
+   "type": "item",
+   "icon": "youtube",
+   "title": "YouTube",
+   "bar": {
+    "kit": "ui",
+    "style": "value",
+    "color": "blue",
+    "value": 31,
+    "max": 48,
+    "width": 6
+   },
+   "subtitle": "31 тыс."
+  },
+  {
+   "type": "item",
+   "icon": "tiktok",
+   "title": "TikTok",
+   "bar": {
+    "kit": "ui",
+    "style": "value",
+    "color": "blue",
+    "value": 12,
+    "max": 48,
+    "width": 6
+   },
+   "subtitle": "12 тыс."
+  },
+  {
+   "type": "item",
+   "icon": "discord",
+   "title": "Discord",
+   "bar": {
+    "kit": "ui",
+    "style": "value",
+    "color": "blue",
+    "value": 4,
+    "max": 48,
+    "width": 6
+   },
+   "subtitle": "4 тыс."
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "tg",
+    "label": "Канал",
+    "url": "https://t.me/example"
+   },
+   {
+    "id": "yt",
+    "label": "YouTube",
+    "url": "https://youtube.com/@example"
+   }
+  ]
+ ]
+}

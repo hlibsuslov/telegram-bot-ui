@@ -26,7 +26,7 @@ An Agent Skill in `skills/telegram-bot-ui/`. Start with its `SKILL.md`; open oth
 - [agent-bot: the agent's own bot](skills/telegram-bot-ui/commands/agent-bot.md): status card, send a report or a file, coding-agent hooks, an MCP server for Telegram.
 - [audit: find what is wrong, rank it, save it](skills/telegram-bot-ui/commands/audit.md): Read-only for the user's code; it writes only `bot-ui/context/` (and not even that under mandate A0, see...
 - [build: a product or a product feature](skills/telegram-bot-ui/commands/build.md): booking, support, onboarding, learning, community, inline mode, a business account.
-- [emoji: one premium emoji pack, applied everywhere eligible](skills/telegram-bot-ui/commands/emoji.md): picture made into an emoji mosaic pack (the "Mosaic" section below).
+- [emoji: one premium emoji pack, applied everywhere eligible](skills/telegram-bot-ui/commands/emoji.md): video or picture; a kit: 2x2 icons, bars and dividers made of premium emoji (the last two sections).
 - [fix: one Telegram-facing defect](skills/telegram-bot-ui/commands/fix.md): feels frozen, updates or button presses don't arrive, a callback has no `message`.
 - [improve: change existing screens](skills/telegram-bot-ui/commands/improve.md): wording; brand fit; rethink the menus; move to the newest Bot API.
 - [lookup: does the Bot API or Telegram.WebApp have it](skills/telegram-bot-ui/commands/lookup.md): question, is the skill up to date.
@@ -62,6 +62,7 @@ An Agent Skill in `skills/telegram-bot-ui/`. Start with its `SKILL.md`; open oth
 - [Data views: tables, leaderboards, progress, KPIs and reports in a bot](skills/telegram-bot-ui/references/data-views.md): How a bot shows numbers and records so a person gets the answer in one glance: which surface, which layout, which symbols, and what to...
 - [Dynamic feedback: streaming, progress, and loaders](skills/telegram-bot-ui/references/dynamic-feedback-and-streaming.md): A bot cannot animate arbitrary UI frame by frame. What "animation" actually means in a Telegram chat is one of these:
 - [Premium emoji in posts, long texts and rich messages](skills/telegram-bot-ui/references/emoji-in-posts.md): by bots that purchased additional usernames on Fragment or in the messages directly sent by the bot to private, group and supergroup...
+- [Emoji kits: icons, bars and screens made of premium emoji](skills/telegram-bot-ui/references/emoji-kits.md): A channel post seen on Telegram Desktop (Night theme, Nov 2026) shows the pattern (**Observed**):
 - [Emoji mosaics: a video or picture as a premium emoji pack](skills/telegram-bot-ui/references/emoji-mosaic.md): The source is cut into a grid of 100x100 tiles. Each tile becomes one custom emoji of a new set, and one message holds them all, a line...
 - [Emoji packs: choosing, resolving and applying a premium icon family](skills/telegram-bot-ui/references/emoji-packs.md): Use it whenever you build or restyle a bot, or compose a post, and icons/emoji are involved. A logo, clip, GIF or banner to show in a...
 - [Personal answers on a shared timeline (ephemeral, Bot API 10.2–10.4)](skills/telegram-bot-ui/references/ephemeral-and-personal.md): One member must never see another member's state: build the content from the **presser's** data on the server, check...
@@ -234,6 +235,8 @@ An Agent Skill in `skills/telegram-bot-ui/`. Start with its `SKILL.md`; open oth
 - [build_widget.py](skills/telegram-bot-ui/scripts/build_widget.py): Build a Telegram HTML widget (Bot API 10.4) from a source file and the widget kit.
 - [data_view.py](skills/telegram-bot-ui/scripts/data_view.py): Render a data view as ready Telegram messages, split by the limits (references/data-views.md).
 - [emoji_contract.py](skills/telegram-bot-ui/scripts/emoji_contract.py): The telegram-bot-ui emoji library contract, skill side: the vendored schemas and a validator.
+- [emoji_kit.py](skills/telegram-bot-ui/scripts/emoji_kit.py): Emoji UI kits: icons drawn across 2x2 premium emoji, progress and value bars, dividers, animated icons, and the
+- [emoji_kit_draw.py](skills/telegram-bot-ui/scripts/emoji_kit_draw.py): A small vector rasterizer for emoji UI kits, standard library only.
 - [emoji_mosaic.py](skills/telegram-bot-ui/scripts/emoji_mosaic.py): A video, GIF or picture -> a Telegram custom emoji pack laid out as a mosaic -> one message of it.
 - [emoji_packs.py](skills/telegram-bot-ui/scripts/emoji_packs.py): Premium (custom) emoji packs for a bot: resolve, suggest, verify, capture, apply, strip.
 - [emoji_plan.py](skills/telegram-bot-ui/scripts/emoji_plan.py): The icon plan: choose custom emoji packs and the best STATIC emoji for every button and title, in stages,

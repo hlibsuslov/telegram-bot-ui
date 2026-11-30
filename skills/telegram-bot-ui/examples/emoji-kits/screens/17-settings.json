@@ -1,0 +1,86 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Настройки уведомлений",
+ "kind": "form",
+ "kit": "controls",
+ "about": "Toggles two emoji wide for on/off settings, radio buttons for one choice of several; each row still needs a keyboard button to change it.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "Уведомления",
+   "bold": true
+  },
+  {
+   "type": "toggles",
+   "color": "blue",
+   "gap": false,
+   "items": [
+    {
+     "text": "Новые заказы",
+     "on": true
+    },
+    {
+     "text": "Сообщения покупателей",
+     "on": true
+    },
+    {
+     "text": "Звук ночью"
+    },
+    {
+     "text": "Еженедельный отчёт"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "Как часто присылать сводку",
+   "bold": true
+  },
+  {
+   "type": "checklist",
+   "style": "radios",
+   "color": "blue",
+   "gap": false,
+   "items": [
+    {
+     "text": "Сразу"
+    },
+    {
+     "text": "Раз в день",
+     "on": true
+    },
+    {
+     "text": "Раз в неделю"
+    }
+   ]
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "t_orders",
+    "label": "Заказы"
+   },
+   {
+    "id": "t_msgs",
+    "label": "Сообщения"
+   }
+  ],
+  [
+   {
+    "id": "t_night",
+    "label": "Звук ночью"
+   },
+   {
+    "id": "t_report",
+    "label": "Отчёт"
+   }
+  ],
+  [
+   {
+    "id": "freq",
+    "label": "Частота сводки"
+   }
+  ]
+ ]
+}

@@ -7,6 +7,86 @@ Each release is tagged `v<version>`.
 
 ## Unreleased
 
+- **Emoji kits: icons, bars and screens made of premium emoji:** `references/emoji-kits.md` and
+  `tgui.py kit` (`scripts/emoji_kit.py`, with a standard-library vector rasterizer in
+  `scripts/emoji_kit_draw.py`). A kit is one or more custom emoji sets drawn as interface parts: 2x2 icons
+  that stand beside two text lines (title, then a subtitle or a bar), progress, value and segment bars
+  counted in quarters of an emoji, a divider, text-coloured inline glyphs and a set icon. `fetch` takes an
+  open icon library's SVG files and licence from npm (Lucide ISC; Tabler, Phosphor, Iconoir, Heroicons MIT;
+  69 built-in glyph names mapped in `data/emoji/kit-libraries.json`, a library's gaps left out, never
+  filled from another), and `data/emoji/kit-glyphs.json` holds 69 glyphs drawn for the skill. `compare`
+  draws the libraries side by side on black and white plates (each with a hairline that keeps it apart from
+  dark or white bubbles), on a light and a dark theme, for the person to pick. `make` splits the tiles into
+  sets of at most 200 (fixed colour, and adaptive ones created with `needs_repainting`), writes `kit.json`
+  and `sheet.html`, and animates a spinner through `emoji_mosaic.make` so its four video tiles share their
+  frames. `preview` draws a `tg-emoji-layout/v1` screen (item, text, bar, divider, inline, mosaic and raw
+  line blocks) as Desktop, Android, iOS and the web lay it out; `compose` builds the text with UTF-16
+  entities or `<tg-emoji>` HTML from the published ids (100 custom emoji and 4096 characters at most);
+  `publish`, `send` and the read-only `adopt` (someone's public set described as a kit, ids only, no files
+  downloaded) are live. Bars and icons fall back to readable Unicode (🟦🟦⬜, one icon emoji per icon).
+- **Brand logo kits, live bars, picker order, a Studio gallery:** `kit fetch simple-icons` and
+  `kit make --collection ai,dev,…` draw 136 brand marks in 9 collections (`data/emoji/kit-brands.json`; AI,
+  developer tools, messengers and social, payments, crypto, work, platforms, media, shopping) on `brand` plates
+  (the brand's colour, the mark white or dark slate by contrast) or white and black ones, with trademark rules in
+  the reference and no generated logos. Live bars (`progress-live` with moving stripes, `stripes` for busy work,
+  `segments-live` with a pulsing next step) and new motions (`wiggle`, `beat`, `pop`; the `live` preset makes
+  twelve animated icons) go through `emoji_mosaic.make` like every video tile. Sets are ordered for an emoji
+  picker 8 emoji wide (the commonest on phones and the web, measured in the clients' code), so 2x2 icons show
+  whole there (`--picker-columns`). Layouts take several kits, `html` blocks and `"format": "rich.html"`
+  (`compose --rich`) and keyboard rows with kit icons; `kit stage` writes a bot-ui gallery project for the Studio
+  with placeholder ids and local previews. Fourteen worked screens in `examples/emoji-kits/`. The Studio draws
+  custom emoji in text at 1.45 em, taller than the line as Telegram does, so 2x2 icons read whole.
+- **Kit parts in the screen work, and a fix for the seam line in previews:** `tgui.py kit suggest` reads a
+  message, HTML or every screen of a bot-ui project and finds what kit parts would carry better than text
+  (status marks, a share, a step count, a rating, a total on a bold line, on/off settings, a to-do list, radio
+  marks, a change in %, a brand at a line start, an emoji list item with a detail, work in progress), each with
+  its lines, reason, kit and layout block, the glyphs and logos those kits must hold, and a draft layout per
+  screen for `kit stage`. It refuses on purpose: a list ticked on every line is list markers (a `•` list), a
+  discount is not a share, one icon alone is not worth a kit. `references/emoji-kits.md` gains "Use cases" (which
+  part for which fact, and when not) and "Upgrading existing screens"; the screen pass
+  (`screen-composition.md` §8), `improve` and `build` route to them. The thin line some previews showed between
+  an icon's tiles came from scaling to fractional pixels, not from the tiles: the Studio now draws text emoji
+  1.52 em tall (rows overlap about 8%, like Desktop) and draws adjacent still emoji as one canvas at the device's
+  resolution, every tile on whole pixels, so joins are exact with no gap and no doubled alpha on translucent
+  pieces (a progress track); runs with a video overlap by 0.05 em.
+- **Mini-charts and big digits in emoji kits:** the `charts` preset draws columns in eight heights, sparklines
+  whose pieces meet at shared heights (N values in N - 1 emoji, a light area under the line), rings in eighths
+  and green/red/slate delta arrows; the `digits` preset draws 0-9 and + - % . , : $ € ₽ two lines tall, cut for
+  the seam like 2x2 icons, on black, white and blue scoreboard cards or plain in text colour. Layouts gain `chart`
+  and `number` blocks (a big number beside a title and subtitle, an optional icon); a chart can be an item's bar.
+  Five more worked screens: weekly revenue, coin rates, server load, a match score, a countdown.
+- **Stars, checkboxes, radio buttons and toggles in emoji kits:** the `controls` preset draws half-step rating
+  stars, checkboxes (on, off, mixed), radio buttons and switches two emoji wide, in fixed colours and in text
+  colour with the mark cut out so the repaint keeps it readable. Layouts gain a `stars` bar, `checklist` (checks
+  or radios, done items struck through) and `toggles` blocks, strikethrough text, and button icons taken from any
+  piece (`"stars/amber:full"`); toggle halves stay on one picker row. `kit stage` clears its earlier placeholder
+  previews, so a gallery restaged with other kits never shows a stale picture. Four more worked screens: reviews,
+  a launch checklist, notification settings, a quiz.
+- **Screens that mix kits, from the command line:** `kit preview`, `compose` and `send` take `--with NAME=PATH`
+  (repeatable) for the other kits a layout's blocks and bars name, such as brand logos with bars from `ui`;
+  before, only `stage` could. `publish` tries the set icon a second time a few seconds later when Telegram
+  refuses it right after the last emoji is added (`STICKER_THUMB_INVALID`).
+- **Icons centred, logos larger, no false seams in previews:** glyphs, brand logos and big digits are centred on
+  their plates again. The seam-tolerant cut had moved them up to 10 px of 200 to keep strokes off the junction, and
+  23 of 36 AI and developer logos sat visibly off-centre. Brand logos are drawn at 0.60 of the icon instead of 0.46.
+  The junction row still repeats, so a client that overlaps the rows differently only makes the middle a few rows
+  shorter or taller. `emoji_mosaic` publish retries the set icon like `kit publish` (one `set_icon` for both). Its
+  `preview.html` places tiles on whole pixels, where fractional positions showed thin lines between tiles. The Studio
+  draws runs with video tiles (video mosaics, animated icons) into one canvas as well, so they meet without a line.
+- **`kit check` measures centring:** `ICON_OFF_CENTRE` joins each still 2x2 icon's tiles at the kit's seam and
+  reports a glyph more than 3 px of 200 from its plate's centre. It ignores the plate's ring, which curves inward at
+  the corners. Run on the November kits it flags every shifted icon (29 UI, 20 status, 95 logos) and none after the
+  fix. Logos are centred by what is drawn rather than by their 24 px box, since Simple Icons fits a mark to its box
+  by the longer side only.
+- **`kit send` sends a screen as designed:** the layout's buttons go out as the inline keyboard (labels, styles,
+  icons), and a `"format": "rich.html"` layout goes through `sendRichMessage`. `kit compose --rich` and `send` turn
+  the Studio's bare `<tg-button action="id">` into a callback button labelled from the layout's button. Telegram
+  refused the bare tag with `RICH_MESSAGE_BUTTON_TEXT_EMPTY`.
+- **Text mode, measured in the clients' code:** a custom emoji next to text is taller than the line on
+  Desktop (rows overlap about 10%), Android (a sixth) and iOS (about 5%); Web A and Web K leave 1 px; emoji on
+  one line touch. Kit icons are cut for an overlap of 0.11 of an emoji (`--seam`, named presets per client).
+  `references/emoji-mosaic.md` and the mosaic preview drop the earlier "5 px gap between rows" note, which the
+  clients' code does not support, and show text mode as Android draws it.
 - **The screen pass, on every screen:** `references/screen-composition.md`. Every screen the skill creates,
   changes or reviews (a reply, a menu, an offer, a confirmation, a form step, a caption, a Rich document)
   goes through one procedure: a job line and the screen type, every part with its role (title, subject,

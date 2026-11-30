@@ -1,0 +1,54 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Заказ №4821 в пути",
+ "kind": "status",
+ "kit": "status",
+ "about": "A delivery timeline: status plates carry the state (green done, amber now), one progress bar.",
+ "blocks": [
+  {
+   "type": "bar",
+   "kit": "ui",
+   "style": "progress",
+   "color": "blue",
+   "value": 0.62,
+   "width": 8,
+   "label": "62% пути"
+  },
+  {
+   "type": "item",
+   "icon": "check",
+   "plate": "green",
+   "title": "Оплачен",
+   "subtitle": "сегодня, 09:12"
+  },
+  {
+   "type": "item",
+   "icon": "clock",
+   "plate": "amber",
+   "title": "В пути",
+   "subtitle": "курьер будет к 18:00"
+  },
+  {
+   "type": "item",
+   "icon": "info",
+   "plate": "blue",
+   "title": "Вручение",
+   "subtitle": "по коду из СМС"
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "track",
+    "label": "Отследить",
+    "url": "https://example.com/track/4821"
+   }
+  ],
+  [
+   {
+    "id": "support",
+    "label": "Поддержка"
+   }
+  ]
+ ]
+}
