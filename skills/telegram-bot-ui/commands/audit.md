@@ -9,6 +9,10 @@ mandate A0, see `references/redesign-orchestration.md` §0).
 - Whole bot: `references/auditing-existing-bots.md` Pass 0-4 (scope, text inventory, diagnose,
   rank, report). A pasted snippet: its "Auditing a pasted snippet" section only.
 - Screen map: `references/navigation-and-flows.md` (states, back, dead ends).
+- How each screen is composed, part by part: `references/screen-composition.md` §3-§8 and its codes
+  (`tgui.py screen parts` on a pasted text, `tgui.py screen scan` on handler and locale files).
+  Emoji used as bullets, plain section labels, a buried price, two lines saying one thing and text
+  about the buttons are findings.
 - Text that should be a table, list or collapsible block: `references/content-shape-detection.md`.
 - A diff: `references/consistency-and-review.md` "Final review checklist", and
   `references/testing-playbook.md` for the tests the change needs.

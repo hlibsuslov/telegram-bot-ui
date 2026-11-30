@@ -81,7 +81,8 @@ the transitions between states. Only HTML widgets and Mini Apps have a layout of
 3. **Read only that command's playbook,** `commands/<verb>.md`. It names the reference
    sections to read; read nothing else up front.
 4. **Before the first edit** of code, payloads or `bot-ui/`, read `references/floor.md`.
-5. **Finish** with the playbook's Done, `tgui.py check changed --root <project>`, and a
+5. **Every screen** you touch: the screen pass, `references/screen-composition.md`.
+6. **Finish** with the playbook's Done, `tgui.py check changed --root <project>`, and a
    *Next step* line.
 
 ## Commands
@@ -164,15 +165,15 @@ One offline entry point, standard library only, no bot token:
 `py -3 <skill>/scripts/tgui.py <group> ...`; `--help` on every group. Exit codes: 0 ok,
 1 findings, 2 usage, 3 revision conflict, 4 refused. Groups: `context`, `next`, `doctor`,
 `findings`, `requests`, `check`, `lookup`, `webapp`, `examples`, `profile`, `map`, `post`,
-`emoji`, `mosaic`, `widget`, `miniapp`, `data`, `patterns`, `commands`, `agent`, `hook`, `mcp`, `sync`.
+`emoji`, `mosaic`, `widget`, `miniapp`, `data`, `patterns`, `screen`, `commands`, `agent`, `hook`, `mcp`,
+`sync`.
 Online only: `sync`, `emoji library`, pack import. Run them; don't read their source. Libraries: `examples/`
 (`tgkit` for Python and TS, SDK adapters). No Python: each playbook has a *Without scripts* path.
 
 ## Where knowledge lives
 
-`commands/` playbooks → `references/` (each opens with a summary, long ones with a contents
-list; all in `references/INDEX.md`) → `recipes/` via `tgui.py examples` → `data/` via
-`tgui.py lookup` and `webapp`. Trust: official Telegram docs → changelog → SDK docs → SDK
+`commands/` playbooks → `references/` (summaries in `references/INDEX.md`) → `recipes/` via
+`tgui.py examples` → `data/` via `tgui.py lookup` and `webapp`. Trust: official Telegram docs → changelog → SDK docs → SDK
 source → issues → articles; the catalog is a dated snapshot, `doctor` says when to refresh it.
 
 
@@ -191,6 +192,7 @@ and by `tgui.py check changed`; the judgement part is yours.
 - **Words before pixels.** Text, then structure, then layout, then color and icons. No
   decorative color; at most one `primary` per screen. Never meaning by color or emoji alone:
   the interface works in plain text and in clients that ignore new fields.
+- **Screen pass** on every screen you touch (`screen-composition.md`); `check screen` clean.
 - **Never invent** a method, field, limit or `custom_emoji_id`. Check `tgui.py lookup show
   <Symbol>` and the installed SDK; if the SDK lacks a field, upgrade or use an isolated raw
   payload path, never drop the field silently.
@@ -252,7 +254,7 @@ browser preview.
 
 ## Definition of done
 
-Screen/state map made for the screens in scope · real defects fixed text-first · every button
+Screen/state map and screen pass for the screens in scope · real defects fixed text-first · every button
 has one action and a meaning-based `style` · custom emoji resolved, one family, safe fallback ·
 every tap acknowledged, long work given honest progress, streams finalized and Stop handled ·
 audiences preserved on every failure path · posts and payments published once, approved where
@@ -309,6 +311,10 @@ mandate A0, see `references/redesign-orchestration.md` §0).
 - Whole bot: `references/auditing-existing-bots.md` Pass 0-4 (scope, text inventory, diagnose,
   rank, report). A pasted snippet: its "Auditing a pasted snippet" section only.
 - Screen map: `references/navigation-and-flows.md` (states, back, dead ends).
+- How each screen is composed, part by part: `references/screen-composition.md` §3-§8 and its codes
+  (`tgui.py screen parts` on a pasted text, `tgui.py screen scan` on handler and locale files).
+  Emoji used as bullets, plain section labels, a buried price, two lines saying one thing and text
+  about the buttons are findings.
 - Text that should be a table, list or collapsible block: `references/content-shape-detection.md`.
 - A diff: `references/consistency-and-review.md` "Final review checklist", and
   `references/testing-playbook.md` for the tests the change needs.
@@ -361,7 +367,9 @@ wording; brand fit; rethink the menus; move to the newest Bot API.
 
 ## Scale (pick one and say which)
 
-- **One label, button or message:** fix it, `tgui.py check keyboard|rich|payload`, test. No audit.
+- **One label, button or message:** fix it, run the message through the screen pass
+  (`tgui.py screen parts` before, `tgui.py check screen` after), `tgui.py check
+  keyboard|rich|payload`, test. No audit.
 - **A screen, form or feature:** the steps below, for the affected screens only.
 - **Premium pass ("make it nicer"):** `references/visual-language.md` §7 first. Every screen in
   scope gets copy and a first line, then hierarchy and labels, then color, icons last; every list
@@ -371,6 +379,10 @@ wording; brand fit; rethink the menus; move to the newest Bot API.
   `references/bot-style-profile.md` (`tgui.py profile probe|scaffold|check`).
 
 ## Read (only what the change touches; all in `references/`)
+
+**Always, for every screen you create or change:** `screen-composition.md`, the screen pass (its "Do
+this, in order": job line, every part with its role, cuts, an element per part, regular or Rich,
+actions, line breaks; `tgui.py screen parts|render|check|scan`). The pages below add their rules on top.
 
 Wording `microcopy-and-labels.md` · buttons and color `buttons-and-styles.md` · buttons inside a Rich
 Message (the exception; audit every one) `rich-message-buttons.md` · inline keyboards,
@@ -393,12 +405,14 @@ bot settings `bot-settings.md` · languages `localization-and-rtl.md` · version
 ## Steps
 
 1. Map the affected screens and their states, or take them from saved findings.
-2. Show, don't ask: one screen before and after (text, keyboard, order) before editing the rest.
-3. Design text → structure → layout → color and icons. Check every new field with
-   `tgui.py lookup show <Symbol>` and the installed SDK.
+2. Show, don't ask: one screen before and after (its parts table, text, keyboard, order) before
+   editing the rest.
+3. Design text → structure → layout → color and icons, part by part (`screen-composition.md`).
+   Check every new field with `tgui.py lookup show <Symbol>` and the installed SDK.
 4. Implement in the project's builders; keep `callback_data`, deep links, routing, locale keys.
-5. Add an audience-preserving fallback and tests; run `tgui.py check changed` and the project's
-   checks. Close what you fixed: `tgui.py findings close <id>`.
+5. Add an audience-preserving fallback and tests; run `tgui.py check screen` on each new payload
+   (or `tgui.py screen scan` on the changed handler and locale files) until it has no warnings, then
+   `tgui.py check changed` and the project's checks. Close what you fixed: `tgui.py findings close <id>`.
 
 ## Without scripts
 
@@ -407,8 +421,8 @@ Check fields in `data/bot-api/catalog.json` by searching the method or type name
 
 ## Done
 
-`references/floor.md` Definition of done for the screens in scope; before/after shown; evidence
-level named.
+`references/floor.md` Definition of done for the screens in scope; before/after shown with the
+parts table; `check screen` clean; evidence level named.
 
 ## Next
 
@@ -442,7 +456,9 @@ feels frozen, updates or button presses don't arrive, a callback has no `message
    `tgui.py lookup show <Symbol>`.
 3. Fix the root cause in the project's style: one escaping function per format, no blind retry
    after an unknown outcome, route by `callback_data` when only `inline_message_id` comes.
-4. Add the regression test; run `tgui.py check changed` and the project's checks.
+4. Add the regression test; the message you touched still passes the screen pass
+   (`tgui.py check screen`, `references/screen-composition.md`); run `tgui.py check changed` and the
+   project's checks.
 
 ## Without scripts
 
@@ -466,6 +482,9 @@ booking, support, onboarding, learning, community, inline mode, a business accou
 
 ## Read
 
+- Every screen the product sends: `references/screen-composition.md`, the screen pass (parts,
+  an element per part, regular or Rich, actions, line breaks), rendered with `tgui.py screen render`
+  or `tgkit/screen.py` and checked with `tgui.py check screen`.
 - First: `references/example-library.md` and `tgui.py examples --query "<intent>" [--context
   private|group|channel|inline|business|mini-app]`. A family's "Read first" names the guide and
   runtime that supersede its older recipes.
@@ -497,7 +516,9 @@ booking, support, onboarding, learning, community, inline mode, a business accou
 3. Build in the user's project with its helpers; never edit the installed library.
 4. Every flow: happy path, error, retry, back, stale button, audience on failure. Payments: the
    Payments line of `references/floor.md` is mandatory.
-5. Tests with the project's setup; `tgui.py check changed`; the project's checks.
+5. Tests with the project's setup; `tgui.py check screen` on every screen's payload (or `tgui.py
+   screen scan` on the handler and locale files) until no warnings; `tgui.py check changed`; the
+   project's checks.
 
 ## Without scripts
 
@@ -523,7 +544,8 @@ a published post.
 ## Read
 
 - What the post looks like, per type; buttons and emoji in channels; comments:
-  `references/channel-post-design.md`.
+  `references/channel-post-design.md`, on top of the screen pass for its parts, line breaks and
+  emphasis (`references/screen-composition.md` §3-§8).
 - The pipeline: `references/publishing-pipeline.md` §1-7 (content model → render → validate →
   preview → approve → publish once → edit, pin, copy) and §12 (operating checklist).
 - Many recipients, rate limits, per-recipient failures: `references/channels-and-broadcasting.md`.
@@ -709,6 +731,8 @@ status card, send a report or a file, coding-agent hooks, an MCP server for Tele
 - Pick the pattern and build it: `references/agent-operated-bots.md` ("Pick the pattern" first).
 - Security, always: `references/agent-bot-security.md` (allowlist by numeric id, approval
   binding, prompt injection, token redaction).
+- What each message looks like: the screen pass, `references/screen-composition.md` (title, parts,
+  facts, a link instead of a bare URL; `tgui.py check screen`).
 
 ## Steps
 

@@ -1,6 +1,6 @@
 ---
 summary: "Every reference file with its one-line summary and the commands that route to it; generated."
-verified: "2026-11-27"
+verified: "2026-11-30"
 bot_api: "10.5"
 ---
 # References index
@@ -64,6 +64,7 @@ Read a file only when its command's playbook points to it; long files open with 
 | `reply-keyboards.md` | ReplyKeyboardMarkup, KeyboardButton request types, the plain-text trap, ForceReply, layout and migration heuristics; read when using or replacing a reply keyboard. | improve |
 | `rich-media.md` | Media inside Rich Messages: referencing files, binding to InputRichMessageMedia, media blocks, captions, ordering, rights, embed versus separate methods, fallback; read when a rich message has media. | improve |
 | `rich-message-buttons.md` | Buttons inside a Rich Message are the exception: only for a press that changes one element of the same message. Decision order, patterns, never-list, look, rework table, checks. | improve |
+| `screen-composition.md` | The screen pass run on every screen created, changed or reviewed: job, parts and roles, cuts, an element per part, regular or Rich, actions, line breaks, emphasis, check. | audit, improve, fix, build, post, agent-bot |
 | `sdk-compatibility.md` | Checking what the project's SDK really supports: common SDKs, 9.4 field checks, escalation, raw payloads, verified SDK status for Bot API 10.4 and 10.5; read before promising a Bot API feature. | fix, lookup |
 | `security-and-escaping.md` | One escaping function per format, golden rules, per-format escaping, URL scheme whitelist, unicode, AI-generated content, checklist; read when putting dynamic data into any message format. | fix |
 | `selection-lists.md` | Choosing one or many options from a list in a bot: surface by option count, 2-column grid, native selection marks, summary, paging, inline search, Rich checkbox list, Mini App past ~30. | improve |

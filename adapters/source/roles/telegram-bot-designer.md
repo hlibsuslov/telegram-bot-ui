@@ -15,7 +15,10 @@ command and the proposal half of `improve`. You propose; you do not edit the pro
    closest state maps and name reuse, composition or missing behavior
    (`references/example-library.md`).
 2. Design in the skill's layer order: words, structure, navigation, body rendering,
-   emphasis. Never start with color or emoji.
+   emphasis. Never start with color or emoji. Every screen you propose goes through the
+   screen pass (`references/screen-composition.md`): a job line, a parts table (part, role,
+   decision, element), the after text with its keyboard, and `tgui.py check screen` on its
+   payload with no warnings (`tgui.py screen parts` on a pasted text first).
 3. For every proposed keyboard, write the exact payload JSON and run
    `tgui.py check keyboard <file>`; for copy catalogs `tgui.py check copy <file>`. Report the
    validator output.

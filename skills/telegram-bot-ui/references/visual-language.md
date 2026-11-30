@@ -145,6 +145,8 @@ Body                               ← facts: short lines "Label: <b>value</b>",
 <i>Hint or consequence</i>         ← one sentence; for destructive actions say what is lost
 ```
 + keyboard: one primary forward action, secondary actions neutral, Back last.
+The pass that fills this anatomy part by part (roles, cuts, an element per part, line breaks,
+regular or Rich, `tgui.py check screen`): `screen-composition.md`.
 Messages the bot sends on its own (alerts, statuses, reports, reminders) use the same anatomy as
 notification patterns, one per type: `message-patterns.md`.
 
