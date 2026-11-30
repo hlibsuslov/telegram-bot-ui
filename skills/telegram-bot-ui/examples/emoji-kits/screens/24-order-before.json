@@ -1,0 +1,78 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "До: заказ текстом",
+ "kind": "status",
+ "kit": "ui",
+ "about": "The order screen as many bots send it: status emoji, a percentage, a bold total, a rating and settings written as words. 25-order-after is what `kit suggest` drafts from this text.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "Заказ №4821",
+   "bold": true,
+   "gap": true
+  },
+  {
+   "type": "text",
+   "text": "✅ Оплачен — сегодня, 09:12",
+   "bold": false,
+   "gap": true
+  },
+  {
+   "type": "text",
+   "text": "⏳ В пути — курьер к 18:00",
+   "bold": false,
+   "gap": false
+  },
+  {
+   "type": "text",
+   "text": "Доставлено 62% пути",
+   "bold": false,
+   "gap": true
+  },
+  {
+   "type": "text",
+   "text": "Итого: 4 990 ₽",
+   "bold": true,
+   "gap": true
+  },
+  {
+   "type": "text",
+   "text": "Рейтинг магазина: 4,7 из 5",
+   "bold": false,
+   "gap": false
+  },
+  {
+   "type": "text",
+   "text": "Уведомления о доставке: вкл",
+   "bold": false,
+   "gap": true
+  },
+  {
+   "type": "text",
+   "text": "Звонок курьера: выкл",
+   "bold": false,
+   "gap": false
+  },
+  {
+   "type": "text",
+   "text": "📦 Посылка",
+   "bold": false,
+   "gap": true
+  },
+  {
+   "type": "text",
+   "text": "передана в доставку",
+   "bold": false,
+   "gap": false
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "track",
+    "label": "Отследить",
+    "url": "https://example.com/track/4821"
+   }
+  ]
+ ]
+}

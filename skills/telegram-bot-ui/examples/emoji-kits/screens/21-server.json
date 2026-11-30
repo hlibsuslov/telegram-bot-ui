@@ -1,0 +1,67 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Сервер: ресурсы",
+ "kind": "status",
+ "kit": "charts",
+ "about": "Rings in eighths for each resource, coloured by threshold (green fine, amber close to the limit).",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "srv-1 · обновлено 14:05",
+   "bold": true
+  },
+  {
+   "type": "bar",
+   "style": "ring",
+   "color": "green",
+   "value": 0.25,
+   "label": "Процессор · 25%",
+   "gap": false
+  },
+  {
+   "type": "bar",
+   "style": "ring",
+   "color": "blue",
+   "value": 0.62,
+   "label": "Диск · 318 из 512 ГБ",
+   "gap": false
+  },
+  {
+   "type": "bar",
+   "style": "ring",
+   "color": "amber",
+   "value": 0.86,
+   "label": "Память · 86%",
+   "gap": false
+  },
+  {
+   "type": "chart",
+   "style": "spark",
+   "color": "adaptive",
+   "values": [
+    40,
+    52,
+    47,
+    66,
+    71,
+    63,
+    58,
+    86
+   ],
+   "label": "память за 8 часов"
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "restart",
+    "label": "Перезапустить",
+    "style": "danger"
+   },
+   {
+    "id": "logs",
+    "label": "Логи"
+   }
+  ]
+ ]
+}

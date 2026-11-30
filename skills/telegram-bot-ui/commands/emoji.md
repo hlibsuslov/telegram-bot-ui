@@ -1,7 +1,7 @@
 # emoji: one premium emoji pack, applied everywhere eligible
 
-**When:** premium or custom emoji in buttons, texts or posts; move to another pack; a video, GIF or
-picture made into an emoji mosaic pack (the "Mosaic" section below).
+**When:** premium or custom emoji in buttons, texts or posts; move to another pack; a mosaic pack from a
+video or picture; a kit: 2x2 icons, bars and dividers made of premium emoji (the last two sections).
 
 ## Read
 
@@ -11,6 +11,7 @@ picture made into an emoji mosaic pack (the "Mosaic" section below).
 - Posts and long texts: `references/emoji-in-posts.md`.
 - One icon system per bot: `references/visual-language.md` §1-3.
 - A mosaic pack from a video or picture: `references/emoji-mosaic.md` only.
+- A kit, or a screen like it from someone's set: `references/emoji-kits.md` only.
 
 ## Steps
 
@@ -22,8 +23,8 @@ picture made into an emoji mosaic pack (the "Mosaic" section below).
    `icon-plan.html`, look at every chosen slot at 20 px on light and dark, and record
    `bot-ui emoji verdict --slot <slot> --ok | --alt N | --reject "<why>"`; then
    `bot-ui emoji apply-plan` (only accepted slots; a person's own icons are never touched).
-   Quick whole-pack ranking instead: `tgui.py emoji library pick --needs <slots>` (the ~490-pack library: one family ranked by real
-   coverage, theme-adaptive, static; only slot emoji leave the machine) → `emoji apply`; offline:
+   Quick ranking instead: `tgui.py emoji library pick --needs <slots>` (~490 packs, one family by real
+   coverage; only slot emoji leave the machine) → `emoji apply`; offline:
    `emoji suggest` → `emoji resolve`. Ids come from a real pack, never invented; `emoji verify`
    against a sent message read back. One icon by meaning: `emoji library search <words>`. By look:
    `emoji library facets --use <bot kind> --style … --theme both` (tags with confidence; style
@@ -36,22 +37,27 @@ picture made into an emoji mosaic pack (the "Mosaic" section below).
 
 ## Mosaic: a video, GIF or picture as an emoji pack
 
-Offer it once, after step 1's eligibility check, when the user has a logo, clip, GIF or banner for a post,
-launch, welcome screen or community pack. Follow `references/emoji-mosaic.md`, "Steps": `tgui.py mosaic
-plan` → `make` → look at `preview.html` → `publish --dry-run` → `publish` live with the user's go (token in an
-environment variable, `--owner` from `mosaic owner`; say the default title or pass `--title`). Exit code 5:
-run it again. Done when `delivered` is true and the user saw it on a phone; the person posts it as a message of
-its own (any text turns it into text mode), choosing a grid whose rows stay whole where it will be shown.
+Offer it once, after step 1, when the user has a logo, clip, GIF or banner for a post, launch, welcome screen
+or community pack. Follow `references/emoji-mosaic.md`, "Steps": `tgui.py mosaic plan` → `make` → look at
+`preview.html` → `publish --dry-run` → live with the user's go (token in an environment variable, `--owner`
+from `mosaic owner`; say the default title or pass `--title`). Exit code 5: run it again. Done when
+`delivered` is true and the user saw it on a phone; it is posted as a message of its own.
+
+## Kit: icons, bars and screens made of premium emoji
+
+For cards, dashboards, plans and posts (not buttons). Follow `references/emoji-kits.md`, "Steps": `kit fetch`
+the candidate libraries, `kit compare` and **let the person pick library and plate**, `kit make` → `sheet.html`,
+a layout → `kit preview` (every client panel) → `kit publish --dry-run` → live with their go → `kit send`.
 
 ## Without scripts
 
 Use only ids from `data/emoji/packs.json`; if the pack isn't there, ask for a sticker-set link.
-Mosaic without ffmpeg: telegram-bot-ui.hlixli.com/emoji/mosaic cuts the tiles in the browser.
+Mosaic without ffmpeg: telegram-bot-ui.hlixli.com/emoji/mosaic. A kit needs Python; without it, use one pack.
 
 ## Done
 
 One family, every id resolved, Unicode fallback kept, eligibility stated, the review sheet
-looked at and clean, every chosen slot of `emoji/icon-plan.json` with a verdict.
+clean, every chosen slot of `emoji/icon-plan.json` with a verdict. A kit: `references/emoji-kits.md`, Done.
 
 ## Next
 

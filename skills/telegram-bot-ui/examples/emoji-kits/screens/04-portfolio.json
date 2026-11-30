@@ -1,0 +1,94 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Крипто-портфель (Rich Message)",
+ "kind": "status",
+ "kit": "money",
+ "format": "rich.html",
+ "about": "A Rich Message: a heading, coin logos with their share as value bars, a document button that only refreshes the prices; the main actions stay on the keyboard.",
+ "blocks": [
+  {
+   "type": "html",
+   "html": "<h3>Портфель: $12 480</h3>"
+  },
+  {
+   "type": "item",
+   "icon": "bitcoin",
+   "title": "Bitcoin · $6 240",
+   "bar": {
+    "kit": "ui",
+    "style": "value",
+    "color": "blue",
+    "value": 50,
+    "max": 50,
+    "width": 6
+   },
+   "subtitle": "50%"
+  },
+  {
+   "type": "item",
+   "icon": "ethereum",
+   "title": "Ethereum · $3 120",
+   "bar": {
+    "kit": "ui",
+    "style": "value",
+    "color": "blue",
+    "value": 25,
+    "max": 50,
+    "width": 6
+   },
+   "subtitle": "25%"
+  },
+  {
+   "type": "item",
+   "icon": "ton",
+   "title": "TON · $1 870",
+   "bar": {
+    "kit": "ui",
+    "style": "value",
+    "color": "blue",
+    "value": 15,
+    "max": 50,
+    "width": 6
+   },
+   "subtitle": "15%"
+  },
+  {
+   "type": "item",
+   "icon": "tether",
+   "title": "Tether · $1 250",
+   "bar": {
+    "kit": "ui",
+    "style": "value",
+    "color": "blue",
+    "value": 10,
+    "max": 50,
+    "width": 6
+   },
+   "subtitle": "10%"
+  },
+  {
+   "type": "html",
+   "html": "<p><i>Цены на 14:05.</i> <tg-button action=\"refresh\"></tg-button></p>"
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "refresh",
+    "label": "Обновить цены",
+    "inline": true
+   }
+  ],
+  [
+   {
+    "id": "buy",
+    "label": "Купить",
+    "style": "success"
+   },
+   {
+    "id": "history",
+    "label": "История"
+   }
+  ]
+ ]
+}

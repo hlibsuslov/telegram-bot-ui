@@ -222,6 +222,12 @@ layout **[heuristic]**:
   markers, never as mood in a title (🥳 🔥 🚀 say nothing about the event), never on a line that also has
   a status mark. Premium emoji follow the same slots (`visual-language.md`, `emoji-packs.md`); one list
   per channel post may carry the pack's bullet (`emoji-in-posts.md`).
+- **Kit parts (premium, eligible bots only):** a status card, a dashboard, a checklist, settings, a rating,
+  a big figure or a trend can show its facts with premium emoji drawn as interface parts: a 2x2 icon beside
+  a title and a detail line, a progress or segment bar, stars, checkboxes, switches, big digits, a sparkline,
+  a brand's mark (`emoji-kits.md`, "Use cases"). The part sits where the text marker was and the words stay
+  as its label; one icon block and one bar per line. `tgui.py kit suggest` finds the candidates in a message
+  or a bot-ui project and drafts the layout; the person approves the drafts in the Studio (`kit stage`).
 
 ## 9. Worked screens
 

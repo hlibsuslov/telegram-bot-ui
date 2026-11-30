@@ -1,0 +1,50 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Дайджест команды за день",
+ "kind": "notification",
+ "kit": "life",
+ "about": "Work tools by logo, a text-coloured divider, inline glyphs for the footer line.",
+ "blocks": [
+  {
+   "type": "item",
+   "icon": "notion",
+   "title": "Notion",
+   "subtitle": "3 новые страницы"
+  },
+  {
+   "type": "item",
+   "icon": "figma",
+   "title": "Figma",
+   "subtitle": "макет оплаты готов к ревью"
+  },
+  {
+   "type": "item",
+   "icon": "jira",
+   "title": "Jira",
+   "subtitle": "7 задач закрыто, 2 просрочены"
+  },
+  {
+   "type": "divider",
+   "kit": "ui",
+   "width": 8
+  },
+  {
+   "type": "inline",
+   "kit": "ui",
+   "icon": "clock",
+   "text": "Следующий дайджест завтра в 9:00"
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "open",
+    "label": "Открыть всё"
+   },
+   {
+    "id": "mute",
+    "label": "Реже"
+   }
+  ]
+ ]
+}

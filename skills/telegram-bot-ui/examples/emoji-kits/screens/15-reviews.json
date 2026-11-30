@@ -1,0 +1,116 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Отзывы: 4,5 из 5",
+ "kind": "result",
+ "kit": "ui",
+ "about": "A rating in half stars beside the product, the distribution as value bars on one scale, and a row of keyboard buttons whose icons are star pieces, to rate in one tap.",
+ "blocks": [
+  {
+   "type": "item",
+   "icon": "gift",
+   "plate": "black",
+   "title": "Набор для кофе",
+   "bar": {
+    "kit": "controls",
+    "style": "stars",
+    "color": "amber",
+    "value": 4.5
+   },
+   "subtitle": "4,5 · 1 240"
+  },
+  {
+   "type": "bar",
+   "kit": "ui",
+   "style": "value",
+   "color": "blue",
+   "value": 62,
+   "max": 62,
+   "width": 6,
+   "label": "5 · 62%",
+   "gap": true
+  },
+  {
+   "type": "bar",
+   "kit": "ui",
+   "style": "value",
+   "color": "adaptive",
+   "value": 21,
+   "max": 62,
+   "width": 6,
+   "label": "4 · 21%",
+   "gap": false
+  },
+  {
+   "type": "bar",
+   "kit": "ui",
+   "style": "value",
+   "color": "adaptive",
+   "value": 9,
+   "max": 62,
+   "width": 6,
+   "label": "3 · 9%",
+   "gap": false
+  },
+  {
+   "type": "bar",
+   "kit": "ui",
+   "style": "value",
+   "color": "adaptive",
+   "value": 5,
+   "max": 62,
+   "width": 6,
+   "label": "2 · 5%",
+   "gap": false
+  },
+  {
+   "type": "bar",
+   "kit": "ui",
+   "style": "value",
+   "color": "adaptive",
+   "value": 3,
+   "max": 62,
+   "width": 6,
+   "label": "1 · 3%",
+   "gap": false
+  },
+  {
+   "type": "text",
+   "text": "Вы покупали его 12 ноября. Как он вам?",
+   "italic": true
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "rate1",
+    "label": "1",
+    "kit": "controls",
+    "icon": "stars/amber:full"
+   },
+   {
+    "id": "rate2",
+    "label": "2",
+    "kit": "controls",
+    "icon": "stars/amber:full"
+   },
+   {
+    "id": "rate3",
+    "label": "3",
+    "kit": "controls",
+    "icon": "stars/amber:full"
+   },
+   {
+    "id": "rate4",
+    "label": "4",
+    "kit": "controls",
+    "icon": "stars/amber:full"
+   },
+   {
+    "id": "rate5",
+    "label": "5",
+    "kit": "controls",
+    "icon": "stars/amber:full"
+   }
+  ]
+ ]
+}

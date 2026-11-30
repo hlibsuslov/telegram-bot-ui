@@ -1,0 +1,67 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Деплой: main → прод",
+ "kind": "status",
+ "kit": "tech",
+ "about": "Brand logos as the subjects of a pipeline, bars from the UI and live kits beside them.",
+ "blocks": [
+  {
+   "type": "item",
+   "icon": "github",
+   "title": "Тесты",
+   "bar": {
+    "kit": "ui",
+    "style": "progress",
+    "color": "blue",
+    "value": 1,
+    "width": 5
+   },
+   "subtitle": "128 из 128"
+  },
+  {
+   "type": "item",
+   "icon": "docker",
+   "title": "Образ",
+   "bar": {
+    "kit": "ui",
+    "style": "progress",
+    "color": "blue",
+    "value": 1,
+    "width": 5
+   },
+   "subtitle": "412 МБ"
+  },
+  {
+   "type": "item",
+   "icon": "vercel",
+   "title": "Выкладка",
+   "bar": {
+    "kit": "live",
+    "style": "progress-live",
+    "color": "blue",
+    "value": 0.55,
+    "width": 5
+   },
+   "subtitle": "55%"
+  },
+  {
+   "type": "item",
+   "icon": "cloudflare",
+   "title": "Сброс кэша",
+   "subtitle": "ждёт выкладку"
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "logs",
+    "label": "Логи"
+   },
+   {
+    "id": "cancel",
+    "label": "Отменить",
+    "style": "danger"
+   }
+  ]
+ ]
+}

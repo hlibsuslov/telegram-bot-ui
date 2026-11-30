@@ -1,0 +1,60 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Какой моделью ответить",
+ "kind": "menu",
+ "kit": "tech",
+ "about": "A provider picker by logo; subtitles say only facts about who makes each model.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "Выберите модель для этого чата",
+   "bold": true
+  },
+  {
+   "type": "item",
+   "icon": "claude",
+   "title": "Claude",
+   "subtitle": "Anthropic"
+  },
+  {
+   "type": "item",
+   "icon": "googlegemini",
+   "title": "Gemini",
+   "subtitle": "Google"
+  },
+  {
+   "type": "item",
+   "icon": "mistralai",
+   "title": "Mistral",
+   "subtitle": "Mistral AI"
+  },
+  {
+   "type": "item",
+   "icon": "deepseek",
+   "title": "DeepSeek",
+   "subtitle": "DeepSeek"
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "m1",
+    "label": "Claude"
+   },
+   {
+    "id": "m2",
+    "label": "Gemini"
+   }
+  ],
+  [
+   {
+    "id": "m3",
+    "label": "Mistral"
+   },
+   {
+    "id": "m4",
+    "label": "DeepSeek"
+   }
+  ]
+ ]
+}
