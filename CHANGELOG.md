@@ -7,6 +7,13 @@ Each release is tagged `v<version>`.
 
 ## Unreleased
 
+- **Apple's Human Interface Guidelines in the Mini App branch:** `references/mini-apps/apple-design.md` (what wins,
+  topics per screen, conflicts H1-H15 settled, create and review methods) and `tgui.py miniapp hig`
+  (`scripts/miniapp_hig.py`: `topics`, `route`, `show`, `search`, `verify`, `check`, `sync`) over 66 bundled pages in
+  `data/mini-apps/apple-hig/` (Apple's copyright, see `NOTICE.md`). The `mini-app` playbook and the create and rework
+  orders read only the routed sections; Telegram's rules and the kit come first. Method adapted from
+  apple-design-skill (MIT, Peilin Wu). Tests: `tests/test_mini_apps_hig.py`.
+
 - **Emoji mosaics from a video, GIF or picture:** `references/emoji-mosaic.md` and `tgui.py mosaic`
   (`scripts/emoji_mosaic.py`). `plan` lists grids for the source's shape (how much a cover fit crops, whether a
   row fits a phone bubble); `make` cuts the source into 100x100 tiles, VP9 WebM up to 3 s and 30 FPS without

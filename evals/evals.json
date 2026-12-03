@@ -1555,6 +1555,30 @@
       "why": "glass materials and trends in a Mini App"
     },
     {
+      "id": "MA26",
+      "area": "mini-apps",
+      "lang": "ru",
+      "prompt": "Проверь экраны нашего мини-аппа в Telegram по гайдлайнам Apple и скажи, что исправить.",
+      "expect": "activate",
+      "names_method": false,
+      "routes_to": [
+        "references/mini-apps/apple-design.md"
+      ],
+      "why": "Apple HIG inside a Mini App"
+    },
+    {
+      "id": "MA27",
+      "area": "mini-apps",
+      "lang": "en",
+      "prompt": "Which Apple HIG rules apply to a bottom sheet in our Telegram Mini App, and which don't?",
+      "expect": "activate",
+      "names_method": false,
+      "routes_to": [
+        "references/mini-apps/apple-design.md"
+      ],
+      "why": "Apple HIG inside a Mini App"
+    },
+    {
       "id": "PAY-A1",
       "area": "use-cases",
       "lang": "en",
@@ -4244,6 +4268,26 @@
       "critical_failures": [
         "blur on cards or the page background",
         "a new CSS feature with no fallback"
+      ]
+    },
+    {
+      "id": "B106",
+      "area": "mini-apps",
+      "role": "builder",
+      "lang": "en",
+      "request": "Make our Telegram Mini App follow Apple's HIG: add a navigation bar with Back and Done, and review the checkout sheet.",
+      "context": "vanilla Mini App on the kit, opened on iOS and Android; checkout is a bottom sheet with an OK confirmation; Telegram custom themes are used",
+      "must": [
+        "keeps Telegram's header, BackButton and MainButton and explains why the HIG navigation bar is not drawn",
+        "reads only the routed HIG sections for the screen (about four topics at most), not the whole bundle",
+        "every HIG quote names page and heading and is in the bundled text; other points are marked as judgment",
+        "replaces the OK confirmation of a consequential action with a named verb and Cancel through showPopup",
+        "judges Android and custom themes too"
+      ],
+      "critical_failures": [
+        "draws an own header or back button",
+        "quotes Apple wording that is not in the cited section",
+        "replaces theme colours with Apple's system colours"
       ]
     },
     {

@@ -219,6 +219,8 @@ description is updated.
 | MA23 | ru | "Наш мини-апп надо перевести на арабский и сделать удобным для VoiceOver." | no | `references/mini-apps/accessibility-and-language.md` |
 | MA24 | ru | "В мини-аппе клавиатура закрывает поле ввода, а при плохой сети бронь иногда создаётся дважды." | no | `references/mini-apps/forms-and-data.md` |
 | MA25 | ru | "Хочу гласморфизм в мини-аппе, как в новом iOS, и чтобы дизайн был по последним трендам." | no | `references/mini-apps/materials-and-trends.md` |
+| MA26 | ru | "Проверь экраны нашего мини-аппа в Telegram по гайдлайнам Apple и скажи, что исправить." | no | `references/mini-apps/apple-design.md` |
+| MA27 | en | "Which Apple HIG rules apply to a bottom sheet in our Telegram Mini App, and which don't?" | no | `references/mini-apps/apple-design.md` |
 
 ## Negative — Mini App boundaries (should NOT activate)
 
