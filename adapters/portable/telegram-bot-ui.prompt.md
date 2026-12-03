@@ -169,7 +169,7 @@ verified" date stated (`references/consistency-and-review.md`).
 - `SKILL.md` section "Tools" (routing to files that are not available here).
 - `SKILL.md` section "Where knowledge lives" (routing to files that are not available here).
 - Commands: 13 file(s), listed in `llms.txt` at https://github.com/hlibsuslov/telegram-bot-ui.
-- References: 98 file(s), listed in `llms.txt` at https://github.com/hlibsuslov/telegram-bot-ui.
+- References: 99 file(s), listed in `llms.txt` at https://github.com/hlibsuslov/telegram-bot-ui.
 - Recipes: 82 file(s), listed in `llms.txt` at https://github.com/hlibsuslov/telegram-bot-ui.
-- Tools: 34 file(s), listed in `llms.txt` at https://github.com/hlibsuslov/telegram-bot-ui.
+- Tools: 35 file(s), listed in `llms.txt` at https://github.com/hlibsuslov/telegram-bot-ui.
 - Optional: 4 file(s), listed in `llms.txt` at https://github.com/hlibsuslov/telegram-bot-ui.
