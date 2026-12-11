@@ -1,0 +1,56 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Агент работает (живые детали)",
+ "kind": "status",
+ "kit": "live",
+ "about": "One animated icon for the live state, a pulsing step in a segment bar, a striped bar for work with no known share; edit the message to static parts when the run ends.",
+ "blocks": [
+  {
+   "type": "item",
+   "icon": "loader-spin",
+   "title": "Пишу тесты для оплаты",
+   "bar": {
+    "style": "segments-live",
+    "color": "green",
+    "value": 0.6,
+    "width": 5
+   },
+   "subtitle": "шаг 3 из 5"
+  },
+  {
+   "type": "item",
+   "icon": "settings-spin",
+   "title": "Сборка образа",
+   "bar": {
+    "style": "stripes",
+    "color": "blue",
+    "width": 5
+   },
+   "subtitle": "идёт"
+  },
+  {
+   "type": "item",
+   "icon": "check-draw",
+   "title": "Линтер",
+   "subtitle": "без замечаний"
+  },
+  {
+   "type": "text",
+   "text": "Обновлю это сообщение, когда закончу.",
+   "italic": true
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "details",
+    "label": "Подробнее"
+   },
+   {
+    "id": "stop",
+    "label": "Остановить",
+    "style": "danger"
+   }
+  ]
+ ]
+}

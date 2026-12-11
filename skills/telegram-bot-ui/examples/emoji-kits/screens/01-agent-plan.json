@@ -1,0 +1,66 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Тариф агента: сколько это задач",
+ "kind": "result",
+ "kit": "ui",
+ "about": "The reference post rebuilt: 2x2 icons beside a title and a value bar, a linked title, an italic note.",
+ "blocks": [
+  {
+   "type": "item",
+   "icon": "terminal",
+   "plate": "black",
+   "title": "PR: 5 файлов и 10 тестов",
+   "bar": {
+    "style": "value",
+    "color": "blue",
+    "value": 1500,
+    "max": 2000,
+    "width": 6
+   },
+   "subtitle": "~1 500"
+  },
+  {
+   "type": "item",
+   "icon": "trend-up",
+   "plate": "black",
+   "title": "Большая задача",
+   "bar": {
+    "style": "value",
+    "color": "blue",
+    "value": 2000,
+    "max": 2000,
+    "width": 6
+   },
+   "subtitle": "до 2 000"
+  },
+  {
+   "type": "text",
+   "text": "Тариф за $100 даёт 40 000 кредитов: это 80–400 задач",
+   "italic": true
+  },
+  {
+   "type": "item",
+   "icon": "globe",
+   "plate": "white",
+   "title": "Через браузер",
+   "url": "https://example.com",
+   "subtitle": "или приложение"
+  },
+  {
+   "type": "item",
+   "icon": "folder",
+   "plate": "white",
+   "title": "Файлы на компьютере",
+   "subtitle": "через свой MCP"
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "plans",
+    "label": "Сравнить тарифы",
+    "style": "primary"
+   }
+  ]
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Анонс запуска (мозаика)",
+ "kind": "notification",
+ "kit": "ui",
+ "about": "An animated 6x1 mosaic strip as the header (one row: no row seam in text mode), then the news as items.",
+ "blocks": [
+  {
+   "type": "mosaic",
+   "path": "mosaics/launch"
+  },
+  {
+   "type": "text",
+   "text": "Запустили новую версию бота",
+   "bold": true
+  },
+  {
+   "type": "item",
+   "icon": "sparkles",
+   "plate": "black",
+   "title": "Ответы в 2 раза быстрее",
+   "subtitle": "на тех же тарифах"
+  },
+  {
+   "type": "item",
+   "icon": "lock",
+   "plate": "black",
+   "title": "Вход по ключу доступа",
+   "subtitle": "без пароля"
+  },
+  {
+   "type": "item",
+   "icon": "gift",
+   "plate": "white",
+   "title": "Неделя Pro в подарок",
+   "subtitle": "до 7 декабря"
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "try",
+    "label": "Попробовать",
+    "style": "primary"
+   }
+  ]
+ ]
+}

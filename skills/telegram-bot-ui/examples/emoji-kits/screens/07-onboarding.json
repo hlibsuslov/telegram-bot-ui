@@ -1,0 +1,62 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Настройка: шаг 2 из 4",
+ "kind": "form",
+ "kit": "ui",
+ "about": "Steps as icons on two plates (done white, current black), one segment bar for the whole flow.",
+ "blocks": [
+  {
+   "type": "bar",
+   "style": "segments",
+   "color": "green",
+   "value": 0.375,
+   "width": 8,
+   "label": "шаг 2 из 4"
+  },
+  {
+   "type": "item",
+   "icon": "user",
+   "plate": "white",
+   "title": "Профиль",
+   "subtitle": "готово"
+  },
+  {
+   "type": "item",
+   "icon": "bell",
+   "plate": "black",
+   "title": "Уведомления",
+   "bold": true,
+   "subtitle": "сейчас: выберите, о чём писать"
+  },
+  {
+   "type": "item",
+   "icon": "lock",
+   "plate": "white",
+   "title": "Безопасность",
+   "subtitle": "дальше"
+  },
+  {
+   "type": "item",
+   "icon": "gift",
+   "plate": "white",
+   "title": "Бонус за настройку",
+   "subtitle": "в конце"
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "next",
+    "label": "Готово",
+    "style": "primary",
+    "icon": "check"
+   }
+  ],
+  [
+   {
+    "id": "skip",
+    "label": "Пропустить"
+   }
+  ]
+ ]
+}

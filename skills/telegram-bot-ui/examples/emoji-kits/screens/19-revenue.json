@@ -1,0 +1,58 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Выручка за неделю",
+ "kind": "result",
+ "kit": "charts",
+ "about": "A big number two lines tall on scoreboard cards, a column per day, the change as a delta arrow.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "Выручка за неделю",
+   "bold": true
+  },
+  {
+   "type": "number",
+   "kit": "digits",
+   "plate": "black",
+   "value": "184 520",
+   "title": "₽",
+   "subtitle": "25–31 ноября",
+   "gap": false
+  },
+  {
+   "type": "chart",
+   "style": "columns",
+   "color": "blue",
+   "values": [
+    21,
+    24,
+    19,
+    31,
+    28,
+    36,
+    25
+   ],
+   "label": "пн – вс"
+  },
+  {
+   "type": "bar",
+   "style": "delta",
+   "color": "blue",
+   "value": 12,
+   "label": "+12% к прошлой неделе",
+   "gap": false
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "by_day",
+    "label": "По дням"
+   },
+   {
+    "id": "export",
+    "label": "Выгрузить"
+   }
+  ]
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Счёт матча (табло)",
+ "kind": "notification",
+ "kit": "digits",
+ "about": "Scoreboard digits on blue cards beside the teams; the plain words carry the names.",
+ "blocks": [
+  {
+   "type": "number",
+   "plate": "blue",
+   "value": "2:1",
+   "title": "Северные — Южные",
+   "subtitle": "78-я минута"
+  },
+  {
+   "type": "text",
+   "text": "Гол! Северные выходят вперёд.",
+   "italic": true
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "watch",
+    "label": "Смотреть",
+    "style": "primary"
+   },
+   {
+    "id": "mute",
+    "label": "Без голов"
+   }
+  ]
+ ]
+}

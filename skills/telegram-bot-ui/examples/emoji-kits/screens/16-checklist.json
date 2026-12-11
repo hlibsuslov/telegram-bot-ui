@@ -1,0 +1,57 @@
+{
+ "schema": "tg-emoji-layout/v1",
+ "title": "Чек-лист запуска",
+ "kind": "status",
+ "kit": "controls",
+ "about": "Checkboxes as a to-do list: done items struck through, one half done, a segment bar for the share.",
+ "blocks": [
+  {
+   "type": "bar",
+   "kit": "ui",
+   "style": "segments",
+   "color": "green",
+   "value": 0.5,
+   "width": 6,
+   "label": "3 из 6"
+  },
+  {
+   "type": "checklist",
+   "color": "green",
+   "strike_done": true,
+   "items": [
+    {
+     "text": "Домен и HTTPS",
+     "done": true
+    },
+    {
+     "text": "Оплата через Stars",
+     "done": true
+    },
+    {
+     "text": "Тексты на трёх языках",
+     "done": true
+    },
+    {
+     "text": "Тест на телефонах",
+     "state": "mixed",
+     "note": "iOS готов"
+    },
+    {
+     "text": "Канал и анонс"
+    },
+    {
+     "text": "Поддержка в чате"
+    }
+   ]
+  }
+ ],
+ "buttons": [
+  [
+   {
+    "id": "next",
+    "label": "Что дальше",
+    "style": "primary"
+   }
+  ]
+ ]
+}

@@ -175,6 +175,22 @@ class Grid(unittest.TestCase):
         self.assertEqual(forward["cells"][6][0], 0)
         self.assertGreater(forward["h"], chat["h"])
 
+    def test_preview_tiles_sit_on_whole_pixels_and_touch(self):
+        import re
+        manifest = {"grid": {"cols": 7, "rows": 4}, "format": "static",
+                    "tiles": [f"tiles/{i:02d}.png" for i in range(28)]}
+        with tempfile.TemporaryDirectory() as tmp:
+            with open(em.write_preview(tmp, manifest), encoding="utf-8") as fh:
+                page = fh.read()
+        boxes = [tuple(map(int, m)) for m in re.findall(r"left:(\d+)px;top:(\d+)px;width:(\d+)px;height:(\d+)px", page)]
+        self.assertEqual(len(boxes), 28 * 3)                     # three big-emoji panels, every tile placed
+        first = boxes[:28]                                       # the chat panel: no wrap
+        for i in range(27):
+            if (i + 1) % 7:
+                self.assertEqual(first[i][0] + first[i][2], first[i + 1][0])   # each tile ends where the next starts
+        for i in range(21):
+            self.assertEqual(first[i][1] + first[i][3], first[i + 7][1])
+
     def test_parse_grid_limits(self):
         self.assertEqual(em.parse_grid("8x4"), (8, 4))
         self.assertEqual(em.parse_grid("10×10"), (10, 10))
